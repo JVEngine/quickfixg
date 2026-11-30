@@ -116,7 +116,7 @@ SocketConnectPort=` + portOf(acc) + "\n"))
 
 	cl := ini.Sessions()[0]
 	for i := 0; i < 3; i++ {
-		o := NewMessage("D").Set(11, "O").Set(55, "IBM")
+		o := NewMessage("D").Set(11, "O").Set(21, "1").Set(55, "IBM").Set(54, "1").Set(60, UTCTimestamp(time.Now())).Set(38, "10").Set(40, "1")
 		if err := cl.Send(o); err != nil {
 			t.Fatal(err)
 		}
@@ -204,5 +204,38 @@ func TestFileStore(t *testing.T) {
 	defer s2.Close()
 	if s2.NextSenderSeqNum() != 2 || s2.NextTargetSeqNum() != 5 || len(s2.Get(1, 0)) != 1 {
 		t.Fatal("replay failed")
+	}
+}
+
+func TestInvalidMessageRejected(t *testing.T) {
+	d, _ := LoadBuiltin("FIX44")
+	cfg := SessionConfig{ID: SessionID{"FIX.4.4", "S", "C"}, ConnectionType: "acceptor", HeartBtInt: 30,
+		Dictionary: d, Validation: DefaultValidation()}
+	app := newApp()
+	s := NewSession(cfg, app, nil)
+	var sent [][]byte
+	s.Connected(func(b []byte) error { sent = append(sent, append([]byte(nil), b...)); return nil }, func() {})
+	base := func(m *Message, seq int) []byte {
+		m.Set(TagBeginString, "FIX.4.4").Set(TagSenderCompID, "C").Set(TagTargetCompID, "S").
+			SetInt(TagMsgSeqNum, seq).Set(TagSendingTime, UTCTimestamp(time.Now()))
+		return m.Bytes()
+	}
+	s.HandleBytes(base(NewMessage(MsgLogon).SetInt(TagHeartBtInt, 30).SetInt(TagEncryptMethod, 0), 1))
+	n := len(sent)
+	s.HandleBytes(base(NewMessage("D").Set(11, "O").Set(55, "IBM"), 2)) // missing required fields
+	if len(sent) != n+1 {
+		t.Fatalf("expected one reject, got %d", len(sent)-n)
+	}
+	r, _ := Parse(sent[n])
+	if r.MsgType() != MsgReject || r.GetString(373) != "1" || r.GetString(TagRefSeqNum) != "2" {
+		t.Fatalf("bad reject %s", r)
+	}
+	select {
+	case <-app.apps:
+		t.Fatal("invalid message must not reach application")
+	default:
+	}
+	if s.Store().NextTargetSeqNum() != 3 {
+		t.Fatal("target seq must advance past rejected message")
 	}
 }

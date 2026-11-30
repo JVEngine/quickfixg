@@ -276,6 +276,9 @@ func (s *Session) next(m *Message) {
 	default:
 		if t == MsgSequenceReset { // gap fill
 			s.handleSeqReset(m)
+		} else if ve := s.validate(m); ve != nil {
+			s.sendValidationReject(m, ve)
+			s.incrTarget()
 		} else {
 			s.dispatch(m)
 			s.incrTarget()
@@ -297,9 +300,35 @@ func (s *Session) drainQueue() {
 			s.handleSeqReset(q)
 			continue
 		}
-		s.dispatch(q)
+		if ve := s.validate(q); ve != nil {
+			s.sendValidationReject(q, ve)
+		} else {
+			s.dispatch(q)
+		}
 		s.incrTarget()
 	}
+}
+
+func (s *Session) validate(m *Message) *ValidationError {
+	if s.cfg.Dictionary == nil {
+		return nil
+	}
+	return s.cfg.Dictionary.Validate(m, s.cfg.Validation)
+}
+
+// sendValidationReject sends a session-level Reject (35=3) for an invalid message.
+func (s *Session) sendValidationReject(m *Message, ve *ValidationError) {
+	r := NewMessage(MsgReject)
+	if n, err := m.GetInt(TagMsgSeqNum); err == nil {
+		r.SetInt(TagRefSeqNum, n)
+	}
+	if ve.Tag > 0 {
+		r.SetInt(371, ve.Tag)
+	}
+	r.Set(372, m.MsgType())
+	r.SetInt(373, ve.Reason)
+	r.Set(TagText, ve.Text)
+	_ = s.sendLocked(r, true)
 }
 
 func (s *Session) handleSeqReset(m *Message) {

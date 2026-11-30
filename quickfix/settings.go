@@ -82,6 +82,8 @@ type SessionConfig struct {
 	ReconnectInterval int
 	ConnectionType    string
 	FileStorePath     string
+	Dictionary        *DataDictionary // nil disables validation
+	Validation        ValidationSettings
 }
 
 // Configs resolves all sessions.
@@ -111,6 +113,9 @@ func (s *SessionSettings) Configs() ([]SessionConfig, error) {
 				c.ReconnectInterval = n
 			}
 		}
+		if err := c.loadDictionary(g); err != nil {
+			return nil, fmt.Errorf("session %d: %w", i, err)
+		}
 		switch c.ConnectionType {
 		case "initiator":
 			c.SocketAddress = g("SocketConnectHost") + ":" + g("SocketConnectPort")
@@ -123,4 +128,35 @@ func (s *SessionSettings) Configs() ([]SessionConfig, error) {
 		out = append(out, c)
 	}
 	return out, nil
+}
+
+var builtinByBegin = map[string]string{"FIX.4.0": "FIX40", "FIX.4.1": "FIX41", "FIX.4.2": "FIX42", "FIX.4.3": "FIX43", "FIX.4.4": "FIX44"}
+
+// loadDictionary honours UseDataDictionary, DataDictionary, AllowUnknownMsgFields,
+// ValidateFieldsHaveValues, ValidateIncomingMessage and CheckRequiredFields-style flags.
+func (c *SessionConfig) loadDictionary(g func(string) string) error {
+	c.Validation = DefaultValidation()
+	if g("AllowUnknownMsgFields") == "Y" {
+		c.Validation.AllowUnknownMsgFields = true
+	}
+	if g("ValidateUserDefinedFields") == "N" {
+		c.Validation.CheckUserDefinedFields = false
+	}
+	if g("ValidateIncomingMessage") == "N" || g("UseDataDictionary") == "N" {
+		return nil
+	}
+	var err error
+	switch name := g("DataDictionary"); {
+	case name == "":
+		b, ok := builtinByBegin[c.ID.BeginString]
+		if !ok {
+			return nil // e.g. FIXT.1.1 needs an explicit DataDictionary
+		}
+		c.Dictionary, err = LoadBuiltin(b)
+	case strings.HasSuffix(strings.ToLower(name), ".xml"):
+		c.Dictionary, err = LoadDataDictionaryFile(name)
+	default:
+		c.Dictionary, err = LoadBuiltin(name)
+	}
+	return err
 }
