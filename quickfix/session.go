@@ -44,6 +44,7 @@ type Session struct {
 	testReqSent time.Time
 	queue       map[int]*Message
 	deferred    []func()
+	inSchedule  bool
 }
 
 // NewSession creates a session. store may be nil for an in-memory store.
@@ -53,6 +54,7 @@ func NewSession(cfg SessionConfig, app Application, store MessageStore) *Session
 	}
 	s := &Session{cfg: cfg, app: app, store: store, isInitiator: cfg.ConnectionType == "initiator",
 		now: time.Now, queue: map[int]*Message{}}
+	s.inSchedule = cfg.Schedule.IsSessionTime(time.Now())
 	app.OnCreate(cfg.ID)
 	return s
 }
@@ -81,6 +83,11 @@ func (s *Session) later(f func()) { s.deferred = append(s.deferred, f) }
 // Connected attaches a transport. For initiators this sends Logon.
 func (s *Session) Connected(write func([]byte) error, closeFn func()) {
 	s.mu.Lock()
+	if !s.cfg.Schedule.IsSessionTime(s.now()) {
+		s.mu.Unlock()
+		closeFn() // outside the configured session window
+		return
+	}
 	s.out, s.closeConn = write, closeFn
 	s.loggedOn, s.logoutSent, s.testReqID = false, false, ""
 	s.lastSent, s.lastRecv = s.now(), s.now()
@@ -465,6 +472,15 @@ func (s *Session) handleResend(m *Message) {
 // Tick drives heartbeats and timeouts; call about once per second.
 func (s *Session) Tick() {
 	s.mu.Lock()
+	if in := s.cfg.Schedule.IsSessionTime(s.now()); in != s.inSchedule {
+		s.inSchedule = in
+		if in {
+			_ = s.store.Reset() // new session period starts at sequence number 1
+		} else {
+			s.sendLogoutLocked("Session end time reached")
+			s.disconnectLocked()
+		}
+	}
 	if s.out != nil && s.loggedOn && s.cfg.HeartBtInt > 0 {
 		now := s.now()
 		hb := time.Duration(s.cfg.HeartBtInt) * time.Second

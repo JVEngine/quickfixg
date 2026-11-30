@@ -82,6 +82,7 @@ type SessionConfig struct {
 	ReconnectInterval int
 	ConnectionType    string
 	FileStorePath     string
+	Schedule          *Schedule       // nil means always active
 	Dictionary        *DataDictionary // nil disables validation
 	Validation        ValidationSettings
 }
@@ -112,6 +113,10 @@ func (s *SessionSettings) Configs() ([]SessionConfig, error) {
 			if n, err := strconv.Atoi(v); err == nil && n > 0 {
 				c.ReconnectInterval = n
 			}
+		}
+		var err error
+		if c.Schedule, err = ParseSchedule(g); err != nil {
+			return nil, fmt.Errorf("session %d: %w", i, err)
 		}
 		if err := c.loadDictionary(g); err != nil {
 			return nil, fmt.Errorf("session %d: %w", i, err)
