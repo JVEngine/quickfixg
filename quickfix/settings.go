@@ -1,0 +1,126 @@
+package quickfix
+
+import (
+	"bufio"
+	"fmt"
+	"io"
+	"strconv"
+	"strings"
+)
+
+// SessionID identifies a session.
+type SessionID struct {
+	BeginString  string
+	SenderCompID string
+	TargetCompID string
+}
+
+func (s SessionID) String() string {
+	return fmt.Sprintf("%s:%s->%s", s.BeginString, s.SenderCompID, s.TargetCompID)
+}
+
+// Reverse returns the counter-party's ID.
+func (s SessionID) Reverse() SessionID {
+	return SessionID{s.BeginString, s.TargetCompID, s.SenderCompID}
+}
+
+// SessionSettings holds [DEFAULT] and [SESSION] sections of a QuickFIX config.
+type SessionSettings struct {
+	Defaults map[string]string
+	Sessions []map[string]string
+}
+
+// ParseSettings reads the QuickFIX/J configuration file format.
+func ParseSettings(r io.Reader) (*SessionSettings, error) {
+	s := &SessionSettings{Defaults: map[string]string{}}
+	var cur map[string]string
+	sc := bufio.NewScanner(r)
+	n := 0
+	for sc.Scan() {
+		n++
+		line := strings.TrimSpace(sc.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		switch strings.ToUpper(line) {
+		case "[DEFAULT]":
+			cur = s.Defaults
+			continue
+		case "[SESSION]":
+			cur = map[string]string{}
+			s.Sessions = append(s.Sessions, cur)
+			continue
+		}
+		k, v, ok := strings.Cut(line, "=")
+		if !ok || cur == nil {
+			return nil, fmt.Errorf("settings line %d: invalid %q", n, line)
+		}
+		cur[strings.TrimSpace(k)] = strings.TrimSpace(v)
+	}
+	if err := sc.Err(); err != nil {
+		return nil, err
+	}
+	return s, nil
+}
+
+// Get returns a session value falling back to defaults.
+func (s *SessionSettings) Get(idx int, key string) (string, bool) {
+	if v, ok := s.Sessions[idx][key]; ok {
+		return v, true
+	}
+	v, ok := s.Defaults[key]
+	return v, ok
+}
+
+// SessionConfig is the resolved config of one session.
+type SessionConfig struct {
+	ID                SessionID
+	HeartBtInt        int
+	ResetOnLogon      bool
+	SocketAddress     string // initiator: host:port to connect
+	AcceptAddress     string // acceptor: host:port to listen
+	ReconnectInterval int
+	ConnectionType    string
+	FileStorePath     string
+}
+
+// Configs resolves all sessions.
+func (s *SessionSettings) Configs() ([]SessionConfig, error) {
+	var out []SessionConfig
+	for i := range s.Sessions {
+		g := func(k string) string { v, _ := s.Get(i, k); return v }
+		c := SessionConfig{
+			ID:             SessionID{g("BeginString"), g("SenderCompID"), g("TargetCompID")},
+			ConnectionType: g("ConnectionType"),
+			ResetOnLogon:   g("ResetOnLogon") == "Y",
+			FileStorePath:  g("FileStorePath"),
+			HeartBtInt:     30, ReconnectInterval: 30,
+		}
+		if c.ID.BeginString == "" || c.ID.SenderCompID == "" || c.ID.TargetCompID == "" {
+			return nil, fmt.Errorf("session %d: BeginString, SenderCompID and TargetCompID required", i)
+		}
+		if v := g("HeartBtInt"); v != "" {
+			n, err := strconv.Atoi(v)
+			if err != nil || n < 0 {
+				return nil, fmt.Errorf("session %d: bad HeartBtInt %q", i, v)
+			}
+			c.HeartBtInt = n
+		}
+		if v := g("ReconnectInterval"); v != "" {
+			if n, err := strconv.Atoi(v); err == nil && n > 0 {
+				c.ReconnectInterval = n
+			}
+		}
+		switch c.ConnectionType {
+		case "initiator":
+			c.SocketAddress = g("SocketConnectHost") + ":" + g("SocketConnectPort")
+		case "acceptor":
+			host := g("SocketAcceptHost")
+			c.AcceptAddress = host + ":" + g("SocketAcceptPort")
+		default:
+			return nil, fmt.Errorf("session %d: ConnectionType must be initiator or acceptor", i)
+		}
+		out = append(out, c)
+	}
+	return out, nil
+}
