@@ -2,8 +2,11 @@ package quickfix
 
 import (
 	"bufio"
+	"crypto/tls"
+	"crypto/x509"
 	"fmt"
 	"io"
+	"os"
 	"strconv"
 	"strings"
 )
@@ -82,6 +85,7 @@ type SessionConfig struct {
 	ReconnectInterval int
 	ConnectionType    string
 	FileStorePath     string
+	TLS               *tls.Config     // nil means plain TCP
 	Schedule          *Schedule       // nil means always active
 	Dictionary        *DataDictionary // nil disables validation
 	Validation        ValidationSettings
@@ -119,6 +123,9 @@ func (s *SessionSettings) Configs() ([]SessionConfig, error) {
 			return nil, fmt.Errorf("session %d: %w", i, err)
 		}
 		if err := c.loadDictionary(g); err != nil {
+			return nil, fmt.Errorf("session %d: %w", i, err)
+		}
+		if c.TLS, err = tlsConfig(g, c.ConnectionType == "acceptor"); err != nil {
 			return nil, fmt.Errorf("session %d: %w", i, err)
 		}
 		switch c.ConnectionType {
@@ -164,4 +171,37 @@ func (c *SessionConfig) loadDictionary(g func(string) string) error {
 		c.Dictionary, err = LoadBuiltin(name)
 	}
 	return err
+}
+
+// tlsConfig builds a TLS config from SocketUseSSL, SocketCertFile, SocketKeyFile,
+// SocketCAFile, NeedClientAuth and SocketServerName. TLS 1.2 is the minimum version.
+func tlsConfig(g func(string) string, acceptor bool) (*tls.Config, error) {
+	if g("SocketUseSSL") != "Y" {
+		return nil, nil
+	}
+	cfg := &tls.Config{MinVersion: tls.VersionTLS12, ServerName: g("SocketServerName")}
+	if cf, kf := g("SocketCertFile"), g("SocketKeyFile"); cf != "" || kf != "" {
+		cert, err := tls.LoadX509KeyPair(cf, kf)
+		if err != nil {
+			return nil, fmt.Errorf("load TLS key pair: %w", err)
+		}
+		cfg.Certificates = []tls.Certificate{cert}
+	} else if acceptor {
+		return nil, fmt.Errorf("SocketUseSSL=Y on an acceptor requires SocketCertFile and SocketKeyFile")
+	}
+	if ca := g("SocketCAFile"); ca != "" {
+		pem, err := os.ReadFile(ca)
+		if err != nil {
+			return nil, err
+		}
+		pool := x509.NewCertPool()
+		if !pool.AppendCertsFromPEM(pem) {
+			return nil, fmt.Errorf("no certificates found in %s", ca)
+		}
+		cfg.RootCAs, cfg.ClientCAs = pool, pool
+	}
+	if acceptor && g("NeedClientAuth") == "Y" {
+		cfg.ClientAuth = tls.RequireAndVerifyClientCert
+	}
+	return cfg, nil
 }

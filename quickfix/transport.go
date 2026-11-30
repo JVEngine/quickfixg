@@ -1,6 +1,7 @@
 package quickfix
 
 import (
+	"crypto/tls"
 	"errors"
 	"fmt"
 	"net"
@@ -116,6 +117,12 @@ func NewAcceptor(app Application, settings *SessionSettings) (*Acceptor, error) 
 	l, err := net.Listen("tcp", a.addrOf(cfgs))
 	if err != nil {
 		return nil, err
+	}
+	for _, c := range cfgs {
+		if c.ConnectionType == "acceptor" && c.TLS != nil {
+			l = tls.NewListener(l, c.TLS)
+			break
+		}
 	}
 	a.listener = l
 	return a, nil
@@ -239,7 +246,7 @@ func (i *Initiator) Start() {
 		go func() {
 			defer i.wg.Done()
 			for {
-				c, err := net.DialTimeout("tcp", s.cfg.SocketAddress, 10*time.Second)
+				c, err := dial(s.cfg)
 				if err == nil {
 					serveInitiator(c, s)
 				}
@@ -271,4 +278,20 @@ func (i *Initiator) Stop() {
 	for _, s := range i.sessions {
 		s.store.Close()
 	}
+}
+
+func dial(c SessionConfig) (net.Conn, error) {
+	d := &net.Dialer{Timeout: 10 * time.Second}
+	if c.TLS == nil {
+		return d.Dial("tcp", c.SocketAddress)
+	}
+	cfg := c.TLS.Clone()
+	if cfg.ServerName == "" {
+		host, _, err := net.SplitHostPort(c.SocketAddress)
+		if err != nil {
+			return nil, err
+		}
+		cfg.ServerName = host
+	}
+	return tls.DialWithDialer(d, "tcp", c.SocketAddress, cfg)
 }
