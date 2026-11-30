@@ -279,3 +279,5 @@ func Frame(buf []byte) (msg []byte, rest []byte, err error) {
 
 // UTCTimestamp formats t as FIX UTCTimestamp.
 func UTCTimestamp(t time.Time) string { return t.UTC().Format("20060102-15:04:05.000") }
+
+func parseTime(layout, v string) (time.Time, error) { return time.Parse(layout, v) }
