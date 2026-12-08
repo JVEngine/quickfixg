@@ -1,0 +1,235 @@
+// Package fast loads FAST 1.1 templates and decodes messages with them.
+package fast
+
+import (
+	"encoding/xml"
+	"fmt"
+	"io"
+	"strconv"
+	"strings"
+
+	"github.com/JVEngine/quickfixg/fast/ops"
+)
+
+type Kind uint8
+
+const (
+	Int32 Kind = iota
+	Uint32
+	Int64
+	Uint64
+	ASCII
+	Unicode
+	ByteVector
+	Group
+	Sequence
+	Decimal
+)
+
+var kinds = map[string]Kind{
+	"int32": Int32, "uint32": Uint32, "int64": Int64, "uint64": Uint64,
+	"string": ASCII, "bytevector": ByteVector, "group": Group, "sequence": Sequence, "decimal": Decimal,
+}
+
+// Instr is a compiled field instruction.
+type Instr struct {
+	Name       string
+	ID         uint32
+	Kind       Kind
+	Op         ops.Op
+	Optional   bool
+	HasInitial bool
+	Initial    string
+	Slot       int     // index into the decoder's dictionary for the field's type
+	Length     *Instr  // sequences only
+	Children   []Instr // groups and sequences
+	needsPMap  bool
+}
+
+// Template is a compiled template.
+type Template struct {
+	Name   string
+	ID     uint32
+	Fields []Instr
+}
+
+type xnode struct {
+	XMLName xml.Name
+	Attrs   []xml.Attr `xml:",any,attr"`
+	Nodes   []xnode    `xml:",any"`
+}
+
+func (n *xnode) attr(name string) string {
+	for _, a := range n.Attrs {
+		if a.Name.Local == name {
+			return a.Value
+		}
+	}
+	return ""
+}
+
+type compiler struct {
+	slots int
+	named map[string]*xnode
+	depth int
+}
+
+// ParseTemplates reads a <templates> document.
+func ParseTemplates(r io.Reader) (map[uint32]*Template, error) {
+	var root xnode
+	if err := xml.NewDecoder(r).Decode(&root); err != nil {
+		return nil, err
+	}
+	c := &compiler{named: map[string]*xnode{}}
+	for i := range root.Nodes {
+		if n := &root.Nodes[i]; n.XMLName.Local == "template" {
+			c.named[n.attr("name")] = n
+		}
+	}
+	out := map[uint32]*Template{}
+	for i := range root.Nodes {
+		n := &root.Nodes[i]
+		if n.XMLName.Local != "template" {
+			continue
+		}
+		if n.attr("id") == "" {
+			continue // only referenced via templateRef
+		}
+		id, err := strconv.ParseUint(n.attr("id"), 10, 32)
+		if err != nil {
+			return nil, fmt.Errorf("template %q: bad id: %w", n.attr("name"), err)
+		}
+		fields, err := c.compileAll(n.Nodes)
+		if err != nil {
+			return nil, fmt.Errorf("template %q: %w", n.attr("name"), err)
+		}
+		out[uint32(id)] = &Template{Name: n.attr("name"), ID: uint32(id), Fields: fields}
+	}
+	return out, nil
+}
+
+func (c *compiler) compileAll(nodes []xnode) ([]Instr, error) {
+	var out []Instr
+	for i := range nodes {
+		switch nodes[i].XMLName.Local {
+		case "typeRef":
+			continue
+		case "templateRef":
+			name := nodes[i].attr("name")
+			ref, ok := c.named[name]
+			if !ok {
+				return nil, fmt.Errorf("templateRef %q: unknown template (dynamic refs unsupported)", name)
+			}
+			if c.depth++; c.depth > 32 {
+				return nil, fmt.Errorf("templateRef %q: recursive reference", name)
+			}
+			inl, err := c.compileAll(ref.Nodes)
+			c.depth--
+			if err != nil {
+				return nil, err
+			}
+			out = append(out, inl...)
+			continue
+		}
+		in, err := c.compile(&nodes[i])
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, in)
+	}
+	return out, nil
+}
+
+func (c *compiler) compile(n *xnode) (Instr, error) {
+	kind, ok := kinds[strings.ToLower(n.XMLName.Local)]
+	if !ok {
+		return Instr{}, fmt.Errorf("unsupported instruction <%s>", n.XMLName.Local)
+	}
+	in := Instr{Name: n.attr("name"), Kind: kind, Optional: n.attr("presence") == "optional", Slot: c.slots}
+	c.slots++
+	if v := n.attr("id"); v != "" {
+		id, _ := strconv.ParseUint(v, 10, 32)
+		in.ID = uint32(id)
+	}
+	if kind == ASCII && n.attr("charset") == "unicode" {
+		in.Kind = Unicode
+	}
+	var rest []xnode
+	for i := range n.Nodes {
+		ch := &n.Nodes[i]
+		switch ch.XMLName.Local {
+		case "constant", "default", "copy", "increment", "delta", "tail":
+			in.Op = map[string]ops.Op{"constant": ops.Constant, "default": ops.Default, "copy": ops.Copy,
+				"increment": ops.Increment, "delta": ops.Delta, "tail": ops.Tail}[ch.XMLName.Local]
+			if hasValue(ch) {
+				in.HasInitial, in.Initial = true, ch.attr("value")
+			}
+		case "length":
+			l, err := c.compile(&xnode{XMLName: xml.Name{Local: "uint32"}, Attrs: ch.Attrs, Nodes: ch.Nodes})
+			if err != nil {
+				return in, err
+			}
+			in.Length = &l
+			if in.Optional {
+				in.Length.Optional = true
+			}
+		case "exponent", "mantissa":
+			return in, fmt.Errorf("field %q: separate exponent/mantissa operators unsupported", in.Name)
+		default:
+			rest = append(rest, *ch)
+		}
+	}
+	if kind == Group || kind == Sequence {
+		kids, err := c.compileAll(rest)
+		if err != nil {
+			return in, err
+		}
+		in.Children = kids
+		if kind == Sequence && in.Length == nil {
+			in.Length = &Instr{Name: in.Name + "Length", Kind: Uint32, Slot: c.slots}
+			c.slots++
+		}
+	}
+	if in.Op == ops.Constant && !in.HasInitial {
+		return in, fmt.Errorf("field %q: constant requires a value", in.Name)
+	}
+	in.needsPMap = fieldNeedsPMap(&in)
+	return in, nil
+}
+
+// hasValue reports whether an operator element carries an initial value
+// attribute (even an empty one).
+func hasValue(n *xnode) bool {
+	for _, a := range n.Attrs {
+		if a.Name.Local == "value" {
+			return true
+		}
+	}
+	return false
+}
+
+// fieldNeedsPMap reports whether a scalar consumes a presence-map bit.
+func fieldNeedsPMap(in *Instr) bool {
+	switch in.Kind {
+	case Group:
+		return in.Optional
+	case Sequence:
+		return in.Length.needsPMap
+	}
+	switch in.Op {
+	case ops.Copy, ops.Default, ops.Increment, ops.Tail:
+		return true
+	case ops.Constant:
+		return in.Optional
+	}
+	return false
+}
+
+func anyNeedsPMap(ins []Instr) bool {
+	for i := range ins {
+		if ins[i].needsPMap {
+			return true
+		}
+	}
+	return false
+}

@@ -1,0 +1,232 @@
+package fast
+
+import (
+	"errors"
+	"fmt"
+	"strconv"
+
+	"github.com/JVEngine/quickfixg/fast/codec"
+	"github.com/JVEngine/quickfixg/fast/ops"
+)
+
+// Value is one decoded field. Null is set for absent optional fields.
+type Value struct {
+	Name string
+	Kind Kind
+	Null bool
+	I    int64
+	U    uint64
+	S    string
+	B    []byte // aliases the input buffer
+	Exp  int64  // decimal: value = Mant * 10^Exp
+	Mant int64
+	Seq  [][]Value // sequence entries
+	Grp  []Value   // group contents
+}
+
+// Message is a decoded message.
+type Message struct {
+	TemplateID uint32
+	Template   string
+	Fields     []Value
+}
+
+// Get returns the first top-level field with the given name.
+func (m *Message) Get(name string) (Value, bool) {
+	for _, v := range m.Fields {
+		if v.Name == name {
+			return v, true
+		}
+	}
+	return Value{}, false
+}
+
+var ErrUnknownTemplate = errors.New("fast: unknown template id")
+
+// Decoder holds dictionary state; use one per session or channel.
+type Decoder struct {
+	templates map[uint32]*Template
+	nslots    int
+	ints      []ops.IntSlot[int64]
+	uints     []ops.IntSlot[uint64]
+	strs      []ops.StrSlot
+	decs      []ops.DecSlot
+	lastTID   uint32
+	hasTID    bool
+	r         codec.Reader
+}
+
+func NewDecoder(t map[uint32]*Template) *Decoder {
+	n := 0
+	var walk func([]Instr)
+	walk = func(ins []Instr) {
+		for i := range ins {
+			if ins[i].Slot >= n {
+				n = ins[i].Slot + 1
+			}
+			if l := ins[i].Length; l != nil && l.Slot >= n {
+				n = l.Slot + 1
+			}
+			walk(ins[i].Children)
+		}
+	}
+	for _, tpl := range t {
+		walk(tpl.Fields)
+	}
+	return &Decoder{templates: t, nslots: n,
+		ints: make([]ops.IntSlot[int64], n), uints: make([]ops.IntSlot[uint64], n), strs: make([]ops.StrSlot, n), decs: make([]ops.DecSlot, n)}
+}
+
+// Reset clears all dictionaries and the remembered template id.
+func (d *Decoder) Reset() {
+	for i := 0; i < d.nslots; i++ {
+		d.ints[i].Reset()
+		d.uints[i].Reset()
+		d.strs[i].Reset()
+		d.decs[i].Reset()
+	}
+	d.hasTID = false
+}
+
+// Decode decodes one message from buf and returns the bytes consumed.
+func (d *Decoder) Decode(buf []byte, msg *Message) (int, error) {
+	d.r.Reset(buf)
+	pm, err := d.r.ReadPMap()
+	if err != nil {
+		return 0, err
+	}
+	if pm.Next() {
+		tid, err := d.r.ReadUint64()
+		if err != nil {
+			return 0, err
+		}
+		d.lastTID, d.hasTID = uint32(tid), true
+	} else if !d.hasTID {
+		return 0, ops.ErrMissingValue
+	}
+	tpl, ok := d.templates[d.lastTID]
+	if !ok {
+		return 0, fmt.Errorf("%w: %d", ErrUnknownTemplate, d.lastTID)
+	}
+	msg.TemplateID, msg.Template = tpl.ID, tpl.Name
+	msg.Fields, err = d.fields(tpl.Fields, &pm, msg.Fields[:0])
+	return d.r.Pos(), err
+}
+
+func (d *Decoder) fields(ins []Instr, pm *codec.PMap, out []Value) ([]Value, error) {
+	for i := range ins {
+		in := &ins[i]
+		v, err := d.field(in, pm)
+		if err != nil {
+			return out, fmt.Errorf("field %q: %w", in.Name, err)
+		}
+		if v.Null && (in.Kind == Group || in.Kind == Sequence) {
+			continue
+		}
+		out = append(out, v)
+	}
+	return out, nil
+}
+
+func (d *Decoder) field(in *Instr, pm *codec.PMap) (Value, error) {
+	v := Value{Name: in.Name, Kind: in.Kind}
+	var ok bool
+	var err error
+	switch in.Kind {
+	case Int32, Int64:
+		sp := ops.Spec[int64]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial}
+		if in.HasInitial {
+			if sp.Initial, err = strconv.ParseInt(in.Initial, 10, 64); err != nil {
+				return v, err
+			}
+		}
+		v.I, ok, err = ops.Int64Codec.Decode(&d.r, pm, sp, &d.ints[in.Slot])
+	case Uint32, Uint64:
+		sp := ops.Spec[uint64]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial}
+		if in.HasInitial {
+			if sp.Initial, err = strconv.ParseUint(in.Initial, 10, 64); err != nil {
+				return v, err
+			}
+		}
+		v.U, ok, err = ops.Uint64Codec.Decode(&d.r, pm, sp, &d.uints[in.Slot])
+	case Decimal:
+		sp := ops.Spec[ops.Decimal]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial}
+		if in.HasInitial {
+			if sp.Initial, err = ops.ParseDecimal(in.Initial); err != nil {
+				return v, err
+			}
+		}
+		var dv ops.Decimal
+		dv, ok, err = ops.DecodeDecimal(&d.r, pm, sp, &d.decs[in.Slot])
+		v.Exp, v.Mant = int64(dv.Exp), dv.Mant
+	case ASCII:
+		sp := ops.Spec[string]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial, Initial: in.Initial}
+		v.S, ok, err = ops.DecodeString(&d.r, pm, sp, &d.strs[in.Slot])
+	case Unicode, ByteVector:
+		if in.Op != ops.None {
+			return v, ops.ErrBadOperator
+		}
+		if in.Optional {
+			v.B, ok, err = d.r.ReadNullableBytes()
+		} else {
+			v.B, err = d.r.ReadBytes()
+			ok = err == nil
+		}
+		if in.Kind == Unicode {
+			v.S = string(v.B)
+		}
+	case Group:
+		return d.group(in, pm, v)
+	case Sequence:
+		return d.sequence(in, pm, v)
+	}
+	v.Null = !ok
+	return v, err
+}
+
+func (d *Decoder) group(in *Instr, pm *codec.PMap, v Value) (Value, error) {
+	if in.Optional && !pm.Next() {
+		v.Null = true
+		return v, nil
+	}
+	var err error
+	v.Grp, err = d.scoped(in.Children, pm)
+	return v, err
+}
+
+// scoped decodes children, reading a nested presence map when any child needs one.
+func (d *Decoder) scoped(children []Instr, parent *codec.PMap) ([]Value, error) {
+	pm := parent
+	if anyNeedsPMap(children) {
+		p, err := d.r.ReadPMap()
+		if err != nil {
+			return nil, err
+		}
+		pm = &p
+	}
+	return d.fields(children, pm, nil)
+}
+
+func (d *Decoder) sequence(in *Instr, pm *codec.PMap, v Value) (Value, error) {
+	lv, err := d.field(in.Length, pm)
+	if err != nil {
+		return v, err
+	}
+	if lv.Null {
+		v.Null = true
+		return v, nil
+	}
+	n := lv.U
+	if n > uint64(d.r.Remaining()) {
+		return v, codec.ErrUnexpectedEOF
+	}
+	v.Seq = make([][]Value, 0, n)
+	for ; n > 0; n-- {
+		entry, err := d.scoped(in.Children, nil)
+		if err != nil {
+			return v, err
+		}
+		v.Seq = append(v.Seq, entry)
+	}
+	return v, nil
+}
