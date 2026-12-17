@@ -135,3 +135,29 @@ func TestDictionaryScopes(t *testing.T) {
 		t.Errorf("X=%d want 5", v.U)
 	}
 }
+
+func TestDecimalExponentMantissaOperators(t *testing.T) {
+	tpls, err := ParseTemplates(stringsReader(`<templates><template name="P" id="1">
+	  <decimal name="Px"><exponent><copy value="-2"/></exponent><mantissa><delta/></mantissa></decimal>
+	</template></templates>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := NewDecoder(tpls)
+	var m Message
+	// Exponent copied from the initial value, mantissa delta from 0.
+	b := codec.AppendUint64(codec.AppendPMap(nil, []bool{true, false}), 1)
+	if _, err := d.Decode(codec.AppendInt64(b, 100), &m); err != nil {
+		t.Fatal(err)
+	}
+	if v, _ := m.Get("Px"); v.Exp != -2 || v.Mant != 100 {
+		t.Fatalf("Px=%+v", v)
+	}
+	b = codec.AppendUint64(codec.AppendPMap(nil, []bool{true, false}), 1)
+	if _, err := d.Decode(codec.AppendInt64(b, 5), &m); err != nil {
+		t.Fatal(err)
+	}
+	if v, _ := m.Get("Px"); v.Exp != -2 || v.Mant != 105 {
+		t.Fatalf("Px=%+v", v)
+	}
+}

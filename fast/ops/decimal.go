@@ -67,8 +67,25 @@ func readDecimal(r *codec.Reader, optional bool) (Decimal, bool, error) {
 	return Decimal{Exp: int32(e), Mant: m}, err == nil, err
 }
 
+// DecodeDecimalParts decodes a decimal whose exponent and mantissa carry
+// their own operators. The exponent is nullable when optional is set; the
+// mantissa is always mandatory.
+func DecodeDecimalParts(r *codec.Reader, pm *codec.PMap, optional bool,
+	exp, mant Spec[int64], eslot, mslot *IntSlot[int64]) (Decimal, bool, error) {
+	exp.Optional, mant.Optional = optional, false
+	e, ok, err := Int64Codec.Decode(r, pm, exp, eslot)
+	if err != nil || !ok {
+		return Decimal{}, false, err
+	}
+	if e < -63 || e > 63 {
+		return Decimal{}, false, ErrBadExponent
+	}
+	m, _, err := Int64Codec.Decode(r, pm, mant, mslot)
+	return Decimal{Exp: int32(e), Mant: m}, err == nil, err
+}
+
 // DecodeDecimal decodes a decimal with an operator applied to the whole value.
-// Supported operators: None, Constant, Default, Copy.
+// Supported operators: None, Constant, Default, Copy, Delta.
 func DecodeDecimal(r *codec.Reader, pm *codec.PMap, sp Spec[Decimal], slot *DecSlot) (Decimal, bool, error) {
 	switch sp.Op {
 	case None:
@@ -89,6 +106,38 @@ func DecodeDecimal(r *codec.Reader, pm *codec.PMap, sp Spec[Decimal], slot *DecS
 			return Decimal{}, false, nil
 		}
 		return Decimal{}, false, ErrMissingValue
+	case Delta:
+		var de int64
+		var ok bool
+		var err error
+		if sp.Optional {
+			de, ok, err = r.ReadNullableInt64()
+		} else {
+			de, err = r.ReadInt64()
+			ok = err == nil
+		}
+		if err != nil || !ok {
+			return Decimal{}, false, err
+		}
+		dm, err := r.ReadInt64()
+		if err != nil {
+			return Decimal{}, false, err
+		}
+		var base Decimal
+		switch {
+		case slot.st == assigned:
+			base = slot.v
+		case slot.st == empty:
+			return Decimal{}, false, ErrMissingValue
+		case sp.HasInitial:
+			base = sp.Initial
+		}
+		v := Decimal{Exp: base.Exp + int32(de), Mant: base.Mant + dm}
+		if v.Exp < -63 || v.Exp > 63 {
+			return Decimal{}, false, ErrBadExponent
+		}
+		slot.set(v, true)
+		return v, true, nil
 	case Copy:
 		if pm.Next() {
 			v, ok, err := readDecimal(r, sp.Optional)

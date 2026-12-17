@@ -33,17 +33,18 @@ var kinds = map[string]Kind{
 
 // Instr is a compiled field instruction.
 type Instr struct {
-	Name       string
-	ID         uint32
-	Kind       Kind
-	Op         ops.Op
-	Optional   bool
-	HasInitial bool
-	Initial    string
-	Slot       int     // index into the decoder's dictionary for the field's type
-	Length     *Instr  // sequences only
-	Children   []Instr // groups and sequences
-	needsPMap  bool
+	Name        string
+	ID          uint32
+	Kind        Kind
+	Op          ops.Op
+	Optional    bool
+	HasInitial  bool
+	Initial     string
+	Slot        int     // index into the decoder's dictionary for the field's type
+	Length      *Instr  // sequences only
+	Children    []Instr // groups and sequences
+	ExpI, MantI *Instr  // decimals with separate exponent/mantissa operators
+	needsPMap   bool
 }
 
 // Template is a compiled template.
@@ -219,9 +220,33 @@ func (c *compiler) compile(n *xnode) (Instr, error) {
 				in.Length.Optional = true
 			}
 		case "exponent", "mantissa":
-			return in, fmt.Errorf("field %q: separate exponent/mantissa operators unsupported", in.Name)
+			if kind != Decimal {
+				return in, fmt.Errorf("field %q: <%s> only valid in decimals", in.Name, ch.XMLName.Local)
+			}
+			part := &xnode{XMLName: xml.Name{Local: "int64"}, Nodes: ch.Nodes,
+				Attrs: append([]xml.Attr{{Name: xml.Name{Local: "name"}, Value: in.Name + "." + ch.XMLName.Local}}, ch.Attrs...)}
+			p, err := c.compile(part)
+			if err != nil {
+				return in, err
+			}
+			if ch.XMLName.Local == "exponent" {
+				in.ExpI = &p
+			} else {
+				in.MantI = &p
+			}
 		default:
 			rest = append(rest, *ch)
+		}
+	}
+	if in.ExpI != nil || in.MantI != nil {
+		// A missing half behaves like a plain, operator-less integer.
+		for _, p := range []**Instr{&in.ExpI, &in.MantI} {
+			if *p == nil {
+				*p = &Instr{Kind: Int64}
+			}
+		}
+		if in.Op != ops.None {
+			return in, fmt.Errorf("field %q: operator and exponent/mantissa are mutually exclusive", in.Name)
 		}
 	}
 	in.Slot = c.slot(fdict, key)
@@ -260,6 +285,9 @@ func fieldNeedsPMap(in *Instr) bool {
 		return in.Optional
 	case Sequence:
 		return in.Length.needsPMap
+	}
+	if in.ExpI != nil {
+		return in.ExpI.needsPMap || in.MantI.needsPMap
 	}
 	switch in.Op {
 	case ops.Copy, ops.Default, ops.Increment, ops.Tail:

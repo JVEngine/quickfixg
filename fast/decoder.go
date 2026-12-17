@@ -157,20 +157,36 @@ func (d *Decoder) field(in *Instr, pm *codec.PMap) (Value, error) {
 			}
 		}
 		var dv ops.Decimal
-		dv, ok, err = ops.DecodeDecimal(&d.r, pm, sp, &d.decs[in.Slot])
+		if in.ExpI != nil {
+			var es, ms ops.Spec[int64]
+			if es, err = intSpec(in.ExpI); err == nil {
+				ms, err = intSpec(in.MantI)
+			}
+			if err != nil {
+				return v, err
+			}
+			dv, ok, err = ops.DecodeDecimalParts(&d.r, pm, in.Optional, es, ms,
+				&d.ints[in.ExpI.Slot], &d.ints[in.MantI.Slot])
+		} else {
+			dv, ok, err = ops.DecodeDecimal(&d.r, pm, sp, &d.decs[in.Slot])
+		}
 		v.Exp, v.Mant = int64(dv.Exp), dv.Mant
 	case ASCII:
 		sp := ops.Spec[string]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial, Initial: in.Initial}
 		v.S, ok, err = ops.DecodeString(&d.r, pm, sp, &d.strs[in.Slot])
 	case Unicode, ByteVector:
-		if in.Op != ops.None {
-			return v, ops.ErrBadOperator
-		}
-		if in.Optional {
-			v.B, ok, err = d.r.ReadNullableBytes()
+		if in.Op == ops.None {
+			if in.Optional {
+				v.B, ok, err = d.r.ReadNullableBytes()
+			} else {
+				v.B, err = d.r.ReadBytes()
+				ok = err == nil
+			}
 		} else {
-			v.B, err = d.r.ReadBytes()
-			ok = err == nil
+			sp := ops.Spec[string]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial, Initial: in.Initial}
+			var s string
+			s, ok, err = ops.DecodeBytes(&d.r, pm, sp, &d.strs[in.Slot])
+			v.B = []byte(s)
 		}
 		if in.Kind == Unicode {
 			v.S = string(v.B)
@@ -229,4 +245,13 @@ func (d *Decoder) sequence(in *Instr, pm *codec.PMap, v Value) (Value, error) {
 		v.Seq = append(v.Seq, entry)
 	}
 	return v, nil
+}
+
+func intSpec(in *Instr) (ops.Spec[int64], error) {
+	sp := ops.Spec[int64]{Op: in.Op, HasInitial: in.HasInitial}
+	var err error
+	if in.HasInitial {
+		sp.Initial, err = strconv.ParseInt(in.Initial, 10, 64)
+	}
+	return sp, err
 }
