@@ -3,6 +3,7 @@ package fast
 import (
 	"errors"
 	"fmt"
+	"sort"
 	"strconv"
 
 	"github.com/JVEngine/quickfixg/fast/codec"
@@ -54,9 +55,15 @@ type Decoder struct {
 	lastTID   uint32
 	hasTID    bool
 	r         codec.Reader
+
+	// Lenient tolerates mandatory copy/default fields whose dictionary entry
+	// was never set (reported as Null), as happens when a capture starts
+	// mid-session and the earlier messages are missing.
+	Lenient bool
+	missing int // lenient fallbacks used while decoding the current message
 }
 
-func NewDecoder(t map[uint32]*Template) *Decoder {
+func slotCount(t map[uint32]*Template) int {
 	n := 0
 	var walk func([]Instr)
 	walk = func(ins []Instr) {
@@ -64,8 +71,10 @@ func NewDecoder(t map[uint32]*Template) *Decoder {
 			if ins[i].Slot >= n {
 				n = ins[i].Slot + 1
 			}
-			if l := ins[i].Length; l != nil && l.Slot >= n {
-				n = l.Slot + 1
+			for _, x := range []*Instr{ins[i].Length, ins[i].ExpI, ins[i].MantI} {
+				if x != nil && x.Slot >= n {
+					n = x.Slot + 1
+				}
 			}
 			walk(ins[i].Children)
 		}
@@ -73,6 +82,11 @@ func NewDecoder(t map[uint32]*Template) *Decoder {
 	for _, tpl := range t {
 		walk(tpl.Fields)
 	}
+	return n
+}
+
+func NewDecoder(t map[uint32]*Template) *Decoder {
+	n := slotCount(t)
 	return &Decoder{templates: t, nslots: n,
 		ints: make([]ops.IntSlot[int64], n), uints: make([]ops.IntSlot[uint64], n), strs: make([]ops.StrSlot, n), decs: make([]ops.DecSlot, n)}
 }
@@ -117,6 +131,10 @@ func (d *Decoder) fields(ins []Instr, pm *codec.PMap, out []Value) ([]Value, err
 	for i := range ins {
 		in := &ins[i]
 		v, err := d.field(in, pm)
+		if err != nil && d.Lenient && errors.Is(err, ops.ErrMissingValue) {
+			v, err = Value{Name: in.Name, Kind: in.Kind, Null: true}, nil
+			d.missing++
+		}
 		if err != nil {
 			return out, fmt.Errorf("field %q: %w", in.Name, err)
 		}
@@ -157,20 +175,36 @@ func (d *Decoder) field(in *Instr, pm *codec.PMap) (Value, error) {
 			}
 		}
 		var dv ops.Decimal
-		dv, ok, err = ops.DecodeDecimal(&d.r, pm, sp, &d.decs[in.Slot])
+		if in.ExpI != nil {
+			var es, ms ops.Spec[int64]
+			if es, err = intSpec(in.ExpI); err == nil {
+				ms, err = intSpec(in.MantI)
+			}
+			if err != nil {
+				return v, err
+			}
+			dv, ok, err = ops.DecodeDecimalParts(&d.r, pm, in.Optional, es, ms,
+				&d.ints[in.ExpI.Slot], &d.ints[in.MantI.Slot])
+		} else {
+			dv, ok, err = ops.DecodeDecimal(&d.r, pm, sp, &d.decs[in.Slot])
+		}
 		v.Exp, v.Mant = int64(dv.Exp), dv.Mant
 	case ASCII:
 		sp := ops.Spec[string]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial, Initial: in.Initial}
 		v.S, ok, err = ops.DecodeString(&d.r, pm, sp, &d.strs[in.Slot])
 	case Unicode, ByteVector:
-		if in.Op != ops.None {
-			return v, ops.ErrBadOperator
-		}
-		if in.Optional {
-			v.B, ok, err = d.r.ReadNullableBytes()
+		if in.Op == ops.None {
+			if in.Optional {
+				v.B, ok, err = d.r.ReadNullableBytes()
+			} else {
+				v.B, err = d.r.ReadBytes()
+				ok = err == nil
+			}
 		} else {
-			v.B, err = d.r.ReadBytes()
-			ok = err == nil
+			sp := ops.Spec[string]{Op: in.Op, Optional: in.Optional, HasInitial: in.HasInitial, Initial: in.Initial}
+			var s string
+			s, ok, err = ops.DecodeBytes(&d.r, pm, sp, &d.strs[in.Slot])
+			v.B = []byte(s)
 		}
 		if in.Kind == Unicode {
 			v.S = string(v.B)
@@ -229,4 +263,56 @@ func (d *Decoder) sequence(in *Instr, pm *codec.PMap, v Value) (Value, error) {
 		v.Seq = append(v.Seq, entry)
 	}
 	return v, nil
+}
+
+func intSpec(in *Instr) (ops.Spec[int64], error) {
+	sp := ops.Spec[int64]{Op: in.Op, HasInitial: in.HasInitial}
+	var err error
+	if in.HasInitial {
+		sp.Initial, err = strconv.ParseInt(in.Initial, 10, 64)
+	}
+	return sp, err
+}
+
+// InferTemplate decodes samples (consecutive messages of one stream whose
+// template id is not sent) with every message template and selects the one
+// that explains them best: fewest undecodable messages, then fewest fields
+// lacking dictionary state, then lowest id. Because FAST omits unchanged data
+// by copying the previous message, a correct template accumulates state across
+// the samples and stops needing missing values. The decoder is reset, left on
+// the chosen template, and that id is returned.
+func (d *Decoder) InferTemplate(samples [][]byte) (uint32, error) {
+	var ids []uint32
+	for id, t := range d.templates {
+		if len(t.Fields) > 0 && t.Fields[0].Name == "MessageType" {
+			ids = append(ids, id)
+		}
+	}
+	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	prev := d.Lenient
+	d.Lenient = true
+	defer func() { d.Lenient = prev }()
+	best, bestBad, bestMissing := uint32(0), -1, 0
+	for _, id := range ids {
+		d.Reset()
+		d.lastTID, d.hasTID = id, true
+		bad, missing := 0, 0
+		var m Message
+		for _, b := range samples {
+			d.missing = 0
+			if n, err := d.Decode(b, &m); err != nil || n != len(b) {
+				bad++
+			}
+			missing += d.missing
+		}
+		if bestBad < 0 || bad < bestBad || (bad == bestBad && missing < bestMissing) {
+			best, bestBad, bestMissing = id, bad, missing
+		}
+	}
+	d.Reset()
+	if bestBad < 0 || bestBad == len(samples) {
+		return 0, fmt.Errorf("%w: no template decodes the samples", ErrUnknownTemplate)
+	}
+	d.lastTID, d.hasTID = best, true
+	return best, nil
 }

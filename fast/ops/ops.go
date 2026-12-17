@@ -4,6 +4,7 @@ package ops
 
 import (
 	"errors"
+	"fmt"
 
 	"github.com/JVEngine/quickfixg/fast/codec"
 )
@@ -21,9 +22,10 @@ const (
 )
 
 var (
-	ErrMissingValue = errors.New("fast: mandatory field has no value (ERR D5/D6)")
-	ErrBadExponent  = errors.New("fast: decimal exponent out of range (ERR R1)")
-	ErrBadOperator  = errors.New("fast: operator not valid for this field type")
+	ErrMissingValue   = errors.New("fast: mandatory field has no value (ERR D5/D6)")
+	ErrBadSubtraction = errors.New("fast: delta subtraction length exceeds base value (ERR D7)")
+	ErrBadExponent    = errors.New("fast: decimal exponent out of range (ERR R1)")
+	ErrBadOperator    = errors.New("fast: operator not valid for this field type")
 )
 
 type state uint8
@@ -189,12 +191,67 @@ func readStr(r *codec.Reader, optional bool) (string, bool, error) {
 	return v, err == nil, err
 }
 
+func readBytesStr(r *codec.Reader, optional bool) (string, bool, error) {
+	if optional {
+		b, ok, err := r.ReadNullableBytes()
+		return string(b), ok, err
+	}
+	b, err := r.ReadBytes()
+	return string(b), err == nil, err
+}
+
 // DecodeString decodes one ASCII string field. Supported operators: None,
-// Constant, Default, Copy and Tail.
+// Constant, Default, Copy, Delta and Tail.
 func DecodeString(r *codec.Reader, pm *codec.PMap, sp Spec[string], slot *StrSlot) (string, bool, error) {
+	return decodeText(r, pm, sp, slot, readStr)
+}
+
+// DecodeBytes decodes a byte vector (or unicode string) field with the same
+// operators as DecodeString. The result does not alias the input.
+func DecodeBytes(r *codec.Reader, pm *codec.PMap, sp Spec[string], slot *StrSlot) (string, bool, error) {
+	return decodeText(r, pm, sp, slot, readBytesStr)
+}
+
+func decodeText(r *codec.Reader, pm *codec.PMap, sp Spec[string], slot *StrSlot,
+	readStr func(*codec.Reader, bool) (string, bool, error)) (string, bool, error) {
 	switch sp.Op {
 	case None:
 		return readStr(r, sp.Optional)
+
+	case Delta:
+		sub, ok, err := Int64Codec.value(r, sp.Optional)
+		if err != nil || !ok {
+			return "", false, err
+		}
+		val, _, err := readStr(r, false)
+		if err != nil {
+			return "", false, err
+		}
+		base := ""
+		switch {
+		case slot.st == assigned:
+			base = slot.v
+		case slot.st == empty:
+			return "", false, ErrMissingValue
+		case sp.HasInitial:
+			base = sp.Initial
+		}
+		// A negative subtraction length removes from the front; -1 is "-0".
+		var v string
+		if sub >= 0 {
+			if sub > int64(len(base)) {
+				return "", false, fmt.Errorf("%w: %d > %d", ErrBadSubtraction, sub, len(base))
+			}
+			v = base[:len(base)-int(sub)] + val
+		} else {
+			n := -sub - 1
+			if n > int64(len(base)) {
+				return "", false, fmt.Errorf("%w: %d > %d", ErrBadSubtraction, n, len(base))
+			}
+			v = val + base[n:]
+		}
+		slot.set(v, true)
+		return v, true, nil
 
 	case Constant:
 		if sp.Optional && !pm.Next() {
