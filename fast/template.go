@@ -72,6 +72,33 @@ type compiler struct {
 	slots int
 	named map[string]*xnode
 	depth int
+
+	dict  string // inherited dictionary attribute: "", global, template, type or a name
+	tpl   string // current template name
+	typ   string // current application type (typeRef)
+	slotM map[string]int
+}
+
+// slot returns the dictionary entry index for key in the dictionary scope
+// currently in effect. Fields sharing (dictionary, key) share state.
+func (c *compiler) slot(dict, key string) int {
+	switch dict {
+	case "", "global":
+		dict = "global"
+	case "template":
+		dict = "template:" + c.tpl
+	case "type":
+		dict = "type:" + c.typ
+	default:
+		dict = "user:" + dict
+	}
+	k := dict + "\x00" + key
+	if i, ok := c.slotM[k]; ok {
+		return i
+	}
+	c.slotM[k] = c.slots
+	c.slots++
+	return c.slotM[k]
 }
 
 // ParseTemplates reads a <templates> document.
@@ -80,7 +107,7 @@ func ParseTemplates(r io.Reader) (map[uint32]*Template, error) {
 	if err := xml.NewDecoder(r).Decode(&root); err != nil {
 		return nil, err
 	}
-	c := &compiler{named: map[string]*xnode{}}
+	c := &compiler{named: map[string]*xnode{}, slotM: map[string]int{}}
 	for i := range root.Nodes {
 		if n := &root.Nodes[i]; n.XMLName.Local == "template" {
 			c.named[n.attr("name")] = n
@@ -99,6 +126,7 @@ func ParseTemplates(r io.Reader) (map[uint32]*Template, error) {
 		if err != nil {
 			return nil, fmt.Errorf("template %q: bad id: %w", n.attr("name"), err)
 		}
+		c.dict, c.tpl, c.typ = n.attr("dictionary"), n.attr("name"), "any"
 		fields, err := c.compileAll(n.Nodes)
 		if err != nil {
 			return nil, fmt.Errorf("template %q: %w", n.attr("name"), err)
@@ -113,6 +141,7 @@ func (c *compiler) compileAll(nodes []xnode) ([]Instr, error) {
 	for i := range nodes {
 		switch nodes[i].XMLName.Local {
 		case "typeRef":
+			c.typ = nodes[i].attr("name")
 			continue
 		case "templateRef":
 			name := nodes[i].attr("name")
@@ -123,7 +152,11 @@ func (c *compiler) compileAll(nodes []xnode) ([]Instr, error) {
 			if c.depth++; c.depth > 32 {
 				return nil, fmt.Errorf("templateRef %q: recursive reference", name)
 			}
+			// The referenced template's own dictionary is ignored; its
+			// fields live in the referencing scope.
+			savedTyp := c.typ
 			inl, err := c.compileAll(ref.Nodes)
+			c.typ = savedTyp
 			c.depth--
 			if err != nil {
 				return nil, err
@@ -145,8 +178,14 @@ func (c *compiler) compile(n *xnode) (Instr, error) {
 	if !ok {
 		return Instr{}, fmt.Errorf("unsupported instruction <%s>", n.XMLName.Local)
 	}
-	in := Instr{Name: n.attr("name"), Kind: kind, Optional: n.attr("presence") == "optional", Slot: c.slots}
-	c.slots++
+	in := Instr{Name: n.attr("name"), Kind: kind, Optional: n.attr("presence") == "optional"}
+	savedDict, key := c.dict, in.Name
+	fdict := ""
+	defer func() { c.dict = savedDict }()
+	if d := n.attr("dictionary"); d != "" {
+		c.dict = d
+	}
+	fdict = c.dict
 	if v := n.attr("id"); v != "" {
 		id, _ := strconv.ParseUint(v, 10, 32)
 		in.ID = uint32(id)
@@ -161,6 +200,12 @@ func (c *compiler) compile(n *xnode) (Instr, error) {
 		case "constant", "default", "copy", "increment", "delta", "tail":
 			in.Op = map[string]ops.Op{"constant": ops.Constant, "default": ops.Default, "copy": ops.Copy,
 				"increment": ops.Increment, "delta": ops.Delta, "tail": ops.Tail}[ch.XMLName.Local]
+			if d := ch.attr("dictionary"); d != "" {
+				fdict = d
+			}
+			if k := ch.attr("key"); k != "" {
+				key = k
+			}
 			if hasValue(ch) {
 				in.HasInitial, in.Initial = true, ch.attr("value")
 			}
@@ -179,6 +224,7 @@ func (c *compiler) compile(n *xnode) (Instr, error) {
 			rest = append(rest, *ch)
 		}
 	}
+	in.Slot = c.slot(fdict, key)
 	if kind == Group || kind == Sequence {
 		kids, err := c.compileAll(rest)
 		if err != nil {
@@ -186,8 +232,7 @@ func (c *compiler) compile(n *xnode) (Instr, error) {
 		}
 		in.Children = kids
 		if kind == Sequence && in.Length == nil {
-			in.Length = &Instr{Name: in.Name + "Length", Kind: Uint32, Slot: c.slots}
-			c.slots++
+			in.Length = &Instr{Name: in.Name + "Length", Kind: Uint32, Slot: c.slot(c.dict, in.Name+"Length")}
 		}
 	}
 	if in.Op == ops.Constant && !in.HasInitial {

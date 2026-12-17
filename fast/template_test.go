@@ -102,3 +102,36 @@ func TestDecimalCopy(t *testing.T) {
 		t.Errorf("copied Px=%+v", v)
 	}
 }
+
+func TestDictionaryScopes(t *testing.T) {
+	tpls, err := ParseTemplates(stringsReader(`<templates>
+	 <template name="A" id="1"><uint32 name="X"><copy/></uint32></template>
+	 <template name="B" id="2"><uint32 name="X"><copy/></uint32></template>
+	 <template name="C" id="3" dictionary="template"><uint32 name="X"><copy/></uint32></template>
+	 <template name="D" id="4"><uint32 name="X"><copy dictionary="d1" key="k"/></uint32></template>
+	</templates>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	slot := func(id uint32) int { return tpls[id].Fields[0].Slot }
+	if slot(1) != slot(2) {
+		t.Error("global dictionary should be shared across templates")
+	}
+	if slot(3) == slot(1) || slot(4) == slot(1) || slot(3) == slot(4) {
+		t.Error("template/user scopes must be separate")
+	}
+
+	d := NewDecoder(tpls)
+	b := codec.AppendUint64(codec.AppendPMap(nil, []bool{true, true}), 1)
+	var m Message
+	if _, err := d.Decode(append(b, 0x85), &m); err != nil {
+		t.Fatal(err)
+	}
+	// Template B copies the value last set by template A.
+	if _, err := d.Decode(codec.AppendUint64(codec.AppendPMap(nil, []bool{true, false}), 2), &m); err != nil {
+		t.Fatal(err)
+	}
+	if v, _ := m.Get("X"); v.U != 5 {
+		t.Errorf("X=%d want 5", v.U)
+	}
+}
