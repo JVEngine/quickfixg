@@ -3,6 +3,7 @@ package fast
 import (
 	"errors"
 	"fmt"
+	"sort"
 	"strconv"
 
 	"github.com/JVEngine/quickfixg/fast/codec"
@@ -54,6 +55,12 @@ type Decoder struct {
 	lastTID   uint32
 	hasTID    bool
 	r         codec.Reader
+
+	// Lenient tolerates mandatory copy/default fields whose dictionary entry
+	// was never set (reported as Null), as happens when a capture starts
+	// mid-session and the earlier messages are missing.
+	Lenient bool
+	missing int // lenient fallbacks used while decoding the current message
 }
 
 func slotCount(t map[uint32]*Template) int {
@@ -124,6 +131,10 @@ func (d *Decoder) fields(ins []Instr, pm *codec.PMap, out []Value) ([]Value, err
 	for i := range ins {
 		in := &ins[i]
 		v, err := d.field(in, pm)
+		if err != nil && d.Lenient && errors.Is(err, ops.ErrMissingValue) {
+			v, err = Value{Name: in.Name, Kind: in.Kind, Null: true}, nil
+			d.missing++
+		}
 		if err != nil {
 			return out, fmt.Errorf("field %q: %w", in.Name, err)
 		}
@@ -261,4 +272,47 @@ func intSpec(in *Instr) (ops.Spec[int64], error) {
 		sp.Initial, err = strconv.ParseInt(in.Initial, 10, 64)
 	}
 	return sp, err
+}
+
+// InferTemplate decodes samples (consecutive messages of one stream whose
+// template id is not sent) with every message template and selects the one
+// that explains them best: fewest undecodable messages, then fewest fields
+// lacking dictionary state, then lowest id. Because FAST omits unchanged data
+// by copying the previous message, a correct template accumulates state across
+// the samples and stops needing missing values. The decoder is reset, left on
+// the chosen template, and that id is returned.
+func (d *Decoder) InferTemplate(samples [][]byte) (uint32, error) {
+	var ids []uint32
+	for id, t := range d.templates {
+		if len(t.Fields) > 0 && t.Fields[0].Name == "MessageType" {
+			ids = append(ids, id)
+		}
+	}
+	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	prev := d.Lenient
+	d.Lenient = true
+	defer func() { d.Lenient = prev }()
+	best, bestBad, bestMissing := uint32(0), -1, 0
+	for _, id := range ids {
+		d.Reset()
+		d.lastTID, d.hasTID = id, true
+		bad, missing := 0, 0
+		var m Message
+		for _, b := range samples {
+			d.missing = 0
+			if n, err := d.Decode(b, &m); err != nil || n != len(b) {
+				bad++
+			}
+			missing += d.missing
+		}
+		if bestBad < 0 || bad < bestBad || (bad == bestBad && missing < bestMissing) {
+			best, bestBad, bestMissing = id, bad, missing
+		}
+	}
+	d.Reset()
+	if bestBad < 0 || bestBad == len(samples) {
+		return 0, fmt.Errorf("%w: no template decodes the samples", ErrUnknownTemplate)
+	}
+	d.lastTID, d.hasTID = best, true
+	return best, nil
 }
