@@ -56,7 +56,7 @@ type Decoder struct {
 	r         codec.Reader
 }
 
-func NewDecoder(t map[uint32]*Template) *Decoder {
+func slotCount(t map[uint32]*Template) int {
 	n := 0
 	var walk func([]Instr)
 	walk = func(ins []Instr) {
@@ -64,8 +64,10 @@ func NewDecoder(t map[uint32]*Template) *Decoder {
 			if ins[i].Slot >= n {
 				n = ins[i].Slot + 1
 			}
-			if l := ins[i].Length; l != nil && l.Slot >= n {
-				n = l.Slot + 1
+			for _, x := range []*Instr{ins[i].Length, ins[i].ExpI, ins[i].MantI} {
+				if x != nil && x.Slot >= n {
+					n = x.Slot + 1
+				}
 			}
 			walk(ins[i].Children)
 		}
@@ -73,6 +75,11 @@ func NewDecoder(t map[uint32]*Template) *Decoder {
 	for _, tpl := range t {
 		walk(tpl.Fields)
 	}
+	return n
+}
+
+func NewDecoder(t map[uint32]*Template) *Decoder {
+	n := slotCount(t)
 	return &Decoder{templates: t, nslots: n,
 		ints: make([]ops.IntSlot[int64], n), uints: make([]ops.IntSlot[uint64], n), strs: make([]ops.StrSlot, n), decs: make([]ops.DecSlot, n)}
 }
