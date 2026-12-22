@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `fastdump` command for decoding hex captures; runnable godoc examples.
+
 - Session resets: template `reset="yes"`, `Decoder.PeekTemplate`, `Channel.ResetOn`.
 - Typed `*fast.Error` with template, field path and byte offset.
 - `Accessor` for pre-resolved typed field reads.
