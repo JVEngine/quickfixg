@@ -127,13 +127,32 @@ func NewDecoder(t map[uint32]*Template) *Decoder {
 
 // Reset clears all dictionaries and the remembered template id.
 func (d *Decoder) Reset() {
+	d.resetDicts()
+	d.hasTID = false
+}
+
+func (d *Decoder) resetDicts() {
 	for i := 0; i < d.nslots; i++ {
 		d.ints[i].Reset()
 		d.uints[i].Reset()
 		d.strs[i].Reset()
 		d.decs[i].Reset()
 	}
-	d.hasTID = false
+}
+
+// PeekTemplate returns the template id of the message at the start of buf
+// without consuming it or changing decoder state.
+func (d *Decoder) PeekTemplate(buf []byte) (uint32, bool) {
+	r := codec.NewReader(buf)
+	pm, err := r.ReadPMap()
+	if err != nil {
+		return 0, false
+	}
+	if pm.Next() {
+		tid, err := r.ReadUint64()
+		return uint32(tid), err == nil
+	}
+	return d.lastTID, d.hasTID
 }
 
 // Decode decodes one message from buf and returns the bytes consumed.
@@ -157,6 +176,9 @@ func (d *Decoder) Decode(buf []byte, msg *Message) (int, error) {
 	tpl, ok := d.templates[d.lastTID]
 	if !ok {
 		return 0, fmt.Errorf("%w: %d", ErrUnknownTemplate, d.lastTID)
+	}
+	if tpl.Reset {
+		d.resetDicts()
 	}
 	msg.TemplateID, msg.Template = tpl.ID, tpl.Name
 	msg.Fields, err = d.fields(tpl.Fields, &pm, msg.Fields[:0])

@@ -48,6 +48,9 @@ type Channel struct {
 	SeqField string
 	// OnGap, if set, is called when a sequence number is not the expected next.
 	OnGap func(Gap)
+	// ResetOn lists template ids (for example Logon) that start a new session:
+	// dictionaries and sequence tracking are cleared before decoding them.
+	ResetOn map[uint32]bool
 
 	last    uint64
 	started bool
@@ -70,6 +73,11 @@ func (c *Channel) Reset() {
 
 // Handle decodes one message and checks its sequence number.
 func (c *Channel) Handle(buf []byte, msg *Message) error {
+	if len(c.ResetOn) > 0 {
+		if id, ok := c.Decoder.PeekTemplate(buf); ok && c.ResetOn[id] {
+			c.Reset()
+		}
+	}
 	if _, err := c.Decoder.Decode(buf, msg); err != nil {
 		return err
 	}

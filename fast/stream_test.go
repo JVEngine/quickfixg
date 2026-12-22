@@ -1,6 +1,9 @@
 package fast
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestDecodeAllSplitsPackedMessages(t *testing.T) {
 	tpls := loadMillennium(t)
@@ -65,5 +68,43 @@ func TestChannelDetectsGaps(t *testing.T) {
 	}
 	if gaps[0].Missing() != 2 || gaps[1].Missing() != 0 {
 		t.Fatal("Missing")
+	}
+}
+
+func TestTemplateResetAttribute(t *testing.T) {
+	const xml = `<templates xmlns="http://www.fixprotocol.org/ns/fast/td/1.1">
+<template name="A" id="1" reset="yes"><uInt32 name="X"><copy/></uInt32></template>
+<template name="B" id="2"><uInt32 name="X"><copy/></uInt32></template></templates>`
+	tpls, err := ParseTemplates(strings.NewReader(xml))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !tpls[1].Reset || tpls[2].Reset {
+		t.Fatal("reset attribute not parsed")
+	}
+	enc := NewEncoder(tpls)
+	var wire [][]byte
+	for _, id := range []uint32{2, 2, 1, 1} {
+		b, err := enc.Encode(nil, &Message{TemplateID: id, Fields: []Value{{Name: "X", Kind: Uint32, U: 7}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		wire = append(wire, b)
+	}
+	// The A messages reset the dictionary, so a fresh decoder starting at the
+	// first A message must decode both of them.
+	d := NewDecoder(tpls)
+	var m Message
+	for _, b := range wire[2:] {
+		if _, err := d.Decode(b, &m); err != nil {
+			t.Fatal(err)
+		}
+		if v, _ := m.Get("X"); v.U != 7 {
+			t.Fatalf("X = %d", v.U)
+		}
+	}
+	id, ok := d.PeekTemplate(wire[3])
+	if !ok || id != 1 {
+		t.Fatalf("peek = %d %v", id, ok)
 	}
 }

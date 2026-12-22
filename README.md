@@ -11,6 +11,9 @@ A Go port of the FIX engine from [iTasks/quickfixj](https://github.com/iTasks/qu
 - Session schedules (StartTime/EndTime/TimeZone/Weekdays/StartDay/EndDay)
 - TCP and TLS acceptor/initiator with reconnect (`SocketUseSSL`, `SocketCertFile`, `SocketKeyFile`, `SocketCAFile`, `NeedClientAuth`)
 
+## FAST codec (package `fast`)
+A FAST 1.1 decoder/encoder driven by template XML, verified against Millennium Exchange 7.10 captures: all operators and dictionary scopes, low-allocation decoding, streaming helpers, typed errors, session resets. See [fast/README.md](fast/README.md).
+
 ## Not yet ported from QuickFIX/J
 Generated typed message classes (quickfixj-messages codegen / dictgenerator), SQL/JDBC store,
 FIXT.1.1 transport dictionaries and per-session ApplVerID, per-session acceptor ports,

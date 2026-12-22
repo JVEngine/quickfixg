@@ -29,13 +29,17 @@ func NewEncoder(t map[uint32]*Template) *Encoder {
 
 // Reset clears all dictionaries and the remembered template id.
 func (e *Encoder) Reset() {
+	e.resetDicts()
+	e.hasTID = false
+}
+
+func (e *Encoder) resetDicts() {
 	for i := 0; i < e.nslots; i++ {
 		e.ints[i].Reset()
 		e.uints[i].Reset()
 		e.strs[i].Reset()
 		e.decs[i].Reset()
 	}
-	e.hasTID = false
 }
 
 // Encode appends the encoding of msg to dst. msg.TemplateID selects the
@@ -44,6 +48,9 @@ func (e *Encoder) Encode(dst []byte, msg *Message) ([]byte, error) {
 	tpl, ok := e.templates[msg.TemplateID]
 	if !ok {
 		return dst, fmt.Errorf("%w: %d", ErrUnknownTemplate, msg.TemplateID)
+	}
+	if tpl.Reset {
+		e.resetDicts()
 	}
 	var bits ops.Bits
 	send := !e.hasTID || e.lastTID != tpl.ID
