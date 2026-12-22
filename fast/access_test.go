@@ -1,6 +1,9 @@
 package fast
 
-import "testing"
+import (
+	"errors"
+	"testing"
+)
 
 func TestAccessorOnCapture(t *testing.T) {
 	tpls := loadMillennium(t)
@@ -55,4 +58,22 @@ func TestAccessorValues(t *testing.T) {
 	if got := (Accessor{"I", 0}).Int(m); got != -7 {
 		t.Fatal(got)
 	}
+}
+
+func TestErrorContext(t *testing.T) {
+	d := NewDecoder(loadMillennium(t))
+	var m Message
+	for _, c := range loadCapture(t) {
+		if _, err := d.Decode(c.b[:len(c.b)-1], &m); err != nil {
+			var fe *Error
+			if !errors.As(err, &fe) || fe.Template == "" && fe.Err == nil {
+				t.Fatalf("not a *Error: %v", err)
+			}
+			if fe.Template != "" && len(fe.Path) == 0 {
+				t.Fatalf("missing path: %v", err)
+			}
+			return
+		}
+	}
+	t.Skip("no truncated capture failed")
 }

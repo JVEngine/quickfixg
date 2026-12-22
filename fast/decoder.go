@@ -160,7 +160,7 @@ func (d *Decoder) Decode(buf []byte, msg *Message) (int, error) {
 	}
 	msg.TemplateID, msg.Template = tpl.ID, tpl.Name
 	msg.Fields, err = d.fields(tpl.Fields, &pm, msg.Fields[:0])
-	return d.r.Pos(), err
+	return d.r.Pos(), withTemplate(err, tpl, d.r.Pos())
 }
 
 func (d *Decoder) fields(ins []Instr, pm *codec.PMap, out []Value) ([]Value, error) {
@@ -172,7 +172,7 @@ func (d *Decoder) fields(ins []Instr, pm *codec.PMap, out []Value) ([]Value, err
 			d.missing++
 		}
 		if err != nil {
-			return out, fmt.Errorf("field %q: %w", in.Name, err)
+			return out, fieldErr(in.Name, err)
 		}
 		if v.Null && (in.Kind == Group || in.Kind == Sequence) {
 			continue
