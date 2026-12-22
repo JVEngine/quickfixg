@@ -8,11 +8,16 @@ var (
 	ErrOverflow      = errors.New("fast: value overflows 64 bits")
 )
 
-// Reader decodes FAST primitives from a byte slice without allocating
-// (except for the string helpers).
+// maxInterned bounds the string intern table so hostile input cannot grow it.
+const maxInterned = 4096
+
+// Reader decodes FAST primitives from a byte slice. Strings are interned, so
+// repeated values (symbols, ids, enums) do not allocate after the first sight.
 type Reader struct {
-	buf []byte
-	pos int
+	buf    []byte
+	pos    int
+	tmp    []byte
+	intern map[string]string
 }
 
 func NewReader(buf []byte) *Reader { return &Reader{buf: buf} }
@@ -118,20 +123,38 @@ func (r *Reader) ReadNullableInt64() (v int64, ok bool, err error) {
 	return v, true, nil
 }
 
-// readASCII returns the 7-bit payload (stop bit cleared) as a fresh slice.
+// readASCII returns the 7-bit payload (stop bit cleared) in a scratch buffer
+// that is only valid until the next call.
 func (r *Reader) readASCII() ([]byte, error) {
 	start := r.pos
 	for r.pos < len(r.buf) {
-		b := r.buf[r.pos]
-		r.pos++
-		if b&0x80 != 0 {
-			out := make([]byte, r.pos-start)
-			copy(out, r.buf[start:r.pos])
-			out[len(out)-1] &= 0x7F
-			return out, nil
+		if r.buf[r.pos]&0x80 != 0 {
+			r.pos++
+			r.tmp = append(r.tmp[:0], r.buf[start:r.pos]...)
+			r.tmp[len(r.tmp)-1] &= 0x7F
+			return r.tmp, nil
 		}
+		r.pos++
 	}
 	return nil, ErrUnexpectedEOF
+}
+
+// str converts b to a string, reusing a previously seen identical value.
+func (r *Reader) str(b []byte) string {
+	if len(b) == 0 {
+		return ""
+	}
+	if s, ok := r.intern[string(b)]; ok {
+		return s
+	}
+	s := string(b)
+	if len(r.intern) < maxInterned {
+		if r.intern == nil {
+			r.intern = make(map[string]string)
+		}
+		r.intern[s] = s
+	}
+	return s
 }
 
 func allZero(b []byte) bool {
@@ -150,9 +173,9 @@ func (r *Reader) ReadASCII() (string, error) {
 		return "", err
 	}
 	if allZero(raw) {
-		return string(raw[:len(raw)-1]), nil
+		return r.str(raw[:len(raw)-1]), nil
 	}
-	return string(raw), nil
+	return r.str(raw), nil
 }
 
 // ReadNullableASCII reads a nullable ASCII string; ok is false for null.
@@ -165,9 +188,9 @@ func (r *Reader) ReadNullableASCII() (s string, ok bool, err error) {
 		if len(raw) == 1 {
 			return "", false, nil
 		}
-		return string(raw[:len(raw)-2]), true, nil
+		return r.str(raw[:len(raw)-2]), true, nil
 	}
-	return string(raw), true, nil
+	return r.str(raw), true, nil
 }
 
 // ReadBytes reads a non-nullable byte vector. The result aliases the input.

@@ -30,6 +30,39 @@ type Message struct {
 	TemplateID uint32
 	Template   string
 	Fields     []Value
+
+	// Group and sequence storage is recycled across Decode calls, so the
+	// contents of a Message are only valid until the next Decode into it.
+	arena arena
+}
+
+type arena struct {
+	vals [][]Value
+	nv   int
+	seqs [][][]Value
+	ns   int
+}
+
+func (a *arena) reset() { a.nv, a.ns = 0, 0 }
+
+func (a *arena) takeVals() (int, []Value) {
+	if a.nv < len(a.vals) {
+		a.nv++
+		return a.nv - 1, a.vals[a.nv-1][:0]
+	}
+	a.vals = append(a.vals, make([]Value, 0, 8))
+	a.nv++
+	return a.nv - 1, a.vals[a.nv-1]
+}
+
+func (a *arena) takeSeq() (int, [][]Value) {
+	if a.ns < len(a.seqs) {
+		a.ns++
+		return a.ns - 1, a.seqs[a.ns-1][:0]
+	}
+	a.seqs = append(a.seqs, make([][]Value, 0, 8))
+	a.ns++
+	return a.ns - 1, a.seqs[a.ns-1]
 }
 
 // Get returns the first top-level field with the given name.
@@ -55,6 +88,7 @@ type Decoder struct {
 	lastTID   uint32
 	hasTID    bool
 	r         codec.Reader
+	ar        *arena
 
 	// Lenient tolerates mandatory copy/default fields whose dictionary entry
 	// was never set (reported as Null), as happens when a capture starts
@@ -105,6 +139,8 @@ func (d *Decoder) Reset() {
 // Decode decodes one message from buf and returns the bytes consumed.
 func (d *Decoder) Decode(buf []byte, msg *Message) (int, error) {
 	d.r.Reset(buf)
+	d.ar = &msg.arena
+	d.ar.reset()
 	pm, err := d.r.ReadPMap()
 	if err != nil {
 		return 0, err
@@ -238,7 +274,10 @@ func (d *Decoder) scoped(children []Instr, parent *codec.PMap) ([]Value, error) 
 		}
 		pm = &p
 	}
-	return d.fields(children, pm, nil)
+	idx, out := d.ar.takeVals()
+	out, err := d.fields(children, pm, out)
+	d.ar.vals[idx] = out
+	return out, err
 }
 
 func (d *Decoder) sequence(in *Instr, pm *codec.PMap, v Value) (Value, error) {
@@ -254,7 +293,8 @@ func (d *Decoder) sequence(in *Instr, pm *codec.PMap, v Value) (Value, error) {
 	if n > uint64(d.r.Remaining()) {
 		return v, codec.ErrUnexpectedEOF
 	}
-	v.Seq = make([][]Value, 0, n)
+	sidx, seq := d.ar.takeSeq()
+	v.Seq = seq
 	for ; n > 0; n-- {
 		entry, err := d.scoped(in.Children, nil)
 		if err != nil {
@@ -262,6 +302,7 @@ func (d *Decoder) sequence(in *Instr, pm *codec.PMap, v Value) (Value, error) {
 		}
 		v.Seq = append(v.Seq, entry)
 	}
+	d.ar.seqs[sidx] = v.Seq
 	return v, nil
 }
 

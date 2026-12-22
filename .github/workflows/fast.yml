@@ -1,0 +1,36 @@
+name: fast
+
+on:
+  push:
+    branches: [main]
+    paths: ["fast/**", "go.mod", ".github/workflows/fast.yml"]
+  pull_request:
+    paths: ["fast/**", "go.mod", ".github/workflows/fast.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ["1.21", "stable"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - run: go vet ./fast/...
+      - run: go test -race ./fast/...
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go test ./fast -run '^$' -fuzz FuzzDecode -fuzztime 20s
+      - run: go test ./fast -run '^$' -fuzz FuzzRoundTrip -fuzztime 20s
+      - run: go test ./fast -run '^$' -fuzz FuzzParseTemplates -fuzztime 10s
