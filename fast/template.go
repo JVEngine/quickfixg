@@ -52,6 +52,9 @@ type Template struct {
 	Name   string
 	ID     uint32
 	Fields []Instr
+	// Reset is the FAST reset="yes" attribute: all dictionaries are cleared
+	// before the message is processed.
+	Reset bool
 }
 
 type xnode struct {
@@ -132,7 +135,7 @@ func ParseTemplates(r io.Reader) (map[uint32]*Template, error) {
 		if err != nil {
 			return nil, fmt.Errorf("template %q: %w", n.attr("name"), err)
 		}
-		out[uint32(id)] = &Template{Name: n.attr("name"), ID: uint32(id), Fields: fields}
+		out[uint32(id)] = &Template{Name: n.attr("name"), ID: uint32(id), Fields: fields, Reset: n.attr("reset") == "yes"}
 	}
 	return out, nil
 }
