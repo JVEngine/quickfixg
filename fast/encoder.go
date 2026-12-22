@@ -54,7 +54,7 @@ func (e *Encoder) Encode(dst []byte, msg *Message) ([]byte, error) {
 	}
 	body, err := e.fields(body, &bits, tpl.Fields, msg.Fields)
 	if err != nil {
-		return dst, err
+		return dst, withTemplate(err, tpl, 0)
 	}
 	e.lastTID, e.hasTID = tpl.ID, true
 	return append(codec.AppendPMap(dst, bits), body...), nil
@@ -74,7 +74,7 @@ func (e *Encoder) fields(dst []byte, pm *ops.Bits, ins []Instr, vals []Value) ([
 		var err error
 		dst, err = e.field(dst, pm, &ins[i], lookup(vals, ins[i].Name))
 		if err != nil {
-			return dst, fmt.Errorf("field %q: %w", ins[i].Name, err)
+			return dst, fieldErr(ins[i].Name, err)
 		}
 	}
 	return dst, nil
