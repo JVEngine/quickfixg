@@ -80,6 +80,12 @@ copy state. Set `dec.Lenient = true` and call
 `dec.InferTemplate(samples)` to pick the template that decodes the samples
 best.
 
+## fastdump
+
+`go run ./fast/cmd/fastdump -t templates.xml [-lenient] [file]` decodes hex
+messages, one per line (optionally `channel hex`; each channel keeps its own
+decoder state), and prints the fields. It exits non-zero if any message fails.
+
 ## Errors
 
 Failures are `*fast.Error` with `Template`, `TemplateID`, `Path` (field names
