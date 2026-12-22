@@ -88,9 +88,10 @@ from the root) and `Offset`. `errors.Is` still reaches causes such as
 
 ## Limitations
 
-- Dynamic `templateRef` (a template named in the data) is not supported.
-- Decimal `tail` is not implemented; a tail operator cannot shrink a string
-  when encoding.
+- Dynamic `templateRef` (a template named in the data) is not supported; no
+  Millennium template uses it, so there is nothing to verify it against.
+- The `tail` operator applies to strings and byte vectors only, as in the
+  FAST 1.1 spec; when encoding it cannot shrink a string.
 - Only four of the 33 Millennium templates are covered by real captures;
   the rest are tested with synthetic round trips.
 
