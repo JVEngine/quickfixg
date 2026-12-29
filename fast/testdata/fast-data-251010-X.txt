@@ -1,0 +1,799 @@
+/* 1 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191889"),
+  "Channel" : "1",
+  "PacketNum" : 1093,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.564Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5774,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5774\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-125000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12500\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093674\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNje0sS2PgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjUwMDAtUMWDAP2AgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.564Z")
+}
+
+/* 2 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191886"),
+  "Channel" : "1",
+  "PacketNum" : 1092,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.56Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5773,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5773\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-125000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12500\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093657\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNjW3sS2OgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjUwMDAtQ8WDAP2AgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.56Z")
+}
+
+/* 3 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191883"),
+  "Channel" : "1",
+  "PacketNum" : 1091,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.556Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5772,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5772\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-124000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12400\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093640\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNjSwsS2NgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjQwMDAtUMWDAPyAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.556Z")
+}
+
+/* 4 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191880"),
+  "Channel" : "1",
+  "PacketNum" : 1090,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.551Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5771,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5771\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-124000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12400\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093623\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNjKzsS2MgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjQwMDAtQ8WDAPyAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.552Z")
+}
+
+/* 5 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19187d"),
+  "Channel" : "1",
+  "PacketNum" : 1089,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.547Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5769,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5769\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-123000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12300\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093585\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNTi1sS2KgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjMwMDAtQ8WDAPuAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.547Z")
+}
+
+/* 6 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19187a"),
+  "Channel" : "1",
+  "PacketNum" : 1088,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.543Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5770,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5770\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-123000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"14\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12301.01\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093605\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNjC1sS2LgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjMwMDAtUMX+AEsKlYCAgICAgICAgICAj4CAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.543Z")
+}
+
+/* 7 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191877"),
+  "Channel" : "1",
+  "PacketNum" : 1087,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.539Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5768,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5768\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-122000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12200\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093564\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNTa0sS2JgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjIwMDAtUMWDAPqAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.539Z")
+}
+
+/* 8 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191874"),
+  "Channel" : "1",
+  "PacketNum" : 1086,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.534Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5767,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5767\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-122000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12200\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093545\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNTS1sS2IgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjIwMDAtQ8WDAPqAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.534Z")
+}
+
+/* 9 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191871"),
+  "Channel" : "1",
+  "PacketNum" : 1085,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.53Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5766,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5766\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-121000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12100\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093526\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNTK2sS2HgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjEwMDAtUMWDAPmAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.53Z")
+}
+
+/* 10 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19186e"),
+  "Channel" : "1",
+  "PacketNum" : 1084,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.525Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5765,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5765\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-121000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12100\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093506\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNTC2sS2GgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjEwMDAtQ8WDAPmAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.525Z")
+}
+
+/* 11 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19186b"),
+  "Channel" : "1",
+  "PacketNum" : 1083,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.521Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5764,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5764\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-120000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12000\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093486\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNDi2sS2FgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMjAwMDAtUMWEjICAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.521Z")
+}
+
+/* 12 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191868"),
+  "Channel" : "1",
+  "PacketNum" : 1082,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.517Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5762,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5762\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30DEC2025-119000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"11900\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093446\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNDS2sS2DgICAgICBH39/f3/8tYBHT0xETUlOLTMwREVDMjAyNS0xMTkwMDAtUMWDAPeAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.517Z")
+}
+
+/* 13 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191865"),
+  "Channel" : "1",
+  "PacketNum" : 1081,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.512Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5761,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5761\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30NOV2025-119000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"14\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"11900\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093425\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNDK1sS2CgICAgICBH39/f3/8tYBHT0xETUlOLTMwTk9WMjAyNS0xMTkwMDAtQ8WDAPeAgICAgICAgICAgI+AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.512Z")
+}
+
+/* 14 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191862"),
+  "Channel" : "1",
+  "PacketNum" : 1080,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.508Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5763,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5763\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLDMIN-30NOV2025-120000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"12000\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093466\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNDa2sS2EgICAgICBH39/f3/8tYBHT0xETUlOLTMwTk9WMjAyNS0xMjAwMDAtQ8WEjICAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.508Z")
+}
+
+/* 15 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19185f"),
+  "Channel" : "1",
+  "PacketNum" : 1079,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.504Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5760,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5760\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-2900-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"290\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093403\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzNDCzsS2BgICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMjkwMC1QxYKdgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.504Z")
+}
+
+/* 16 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19185c"),
+  "Channel" : "1",
+  "PacketNum" : 1078,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.499Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5759,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5759\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-2800-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"280\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093387\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMzi3sS2AgICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMjgwMC1QxYKcgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.5Z")
+}
+
+/* 17 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191859"),
+  "Channel" : "1",
+  "PacketNum" : 1077,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.495Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5758,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5758\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-2700-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"270\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093367\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMza3sSz/gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMjcwMC1QxYKbgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.495Z")
+}
+
+/* 18 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191856"),
+  "Channel" : "1",
+  "PacketNum" : 1076,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.491Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5757,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5757\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-3300-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"11\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"330\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093357\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMzW3sSz+gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMzMwMC1QxYKhgICAgICAgICAgICMgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.491Z")
+}
+
+/* 19 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191853"),
+  "Channel" : "1",
+  "PacketNum" : 1075,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.487Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5756,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5756\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-3100-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"310\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093345\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMzS1sSz9gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMzEwMC1QxYKfgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.487Z")
+}
+
+/* 20 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191850"),
+  "Channel" : "1",
+  "PacketNum" : 1074,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.482Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5755,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5755\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-3000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"300\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093331\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMzOxsSz8gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMzAwMC1QxYODgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.482Z")
+}
+
+/* 21 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19184d"),
+  "Channel" : "1",
+  "PacketNum" : 1073,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.478Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5754,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5754\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-2900-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"290\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093319\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMzG5sSz7gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMjkwMC1DxYKdgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.478Z")
+}
+
+/* 22 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19184a"),
+  "Channel" : "1",
+  "PacketNum" : 1072,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.474Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5753,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5753\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-2800-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"280\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093307\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMzC3sSz6gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMjgwMC1DxYKcgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.474Z")
+}
+
+/* 23 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191847"),
+  "Channel" : "1",
+  "PacketNum" : 1071,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.469Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5752,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5752\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-2700-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"270\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093295\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMjm1sSz5gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMjcwMC1DxYKbgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.469Z")
+}
+
+/* 24 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191844"),
+  "Channel" : "1",
+  "PacketNum" : 1070,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.465Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5751,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5751\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-3300-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"330\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093281\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMjixsSz4gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMzMwMC1DxYKhgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.465Z")
+}
+
+/* 25 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191841"),
+  "Channel" : "1",
+  "PacketNum" : 1069,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.46Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5749,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5749\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-163000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16300\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093257\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMjW3sSz2gICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjMwMDAtUMWDAaOAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.46Z")
+}
+
+/* 26 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19183e"),
+  "Channel" : "1",
+  "PacketNum" : 1068,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.455Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5750,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5750\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-3100-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"310\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093268\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMja4sSz3gICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMzEwMC1DxYKfgICAgICAgICAgICNgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.456Z")
+}
+
+/* 27 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19183b"),
+  "Channel" : "1",
+  "PacketNum" : 1067,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.451Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5748,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5748\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-163000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16300\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093243\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMjSzsSz1gICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjMwMDAtQ8WDAaOAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.451Z")
+}
+
+/* 28 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191838"),
+  "Channel" : "1",
+  "PacketNum" : 1066,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.447Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5747,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5747\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-162000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15700\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093230\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMjOwsSz0gICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjIwMDAtUMWDAZ2AgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.447Z")
+}
+
+/* 29 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191835"),
+  "Channel" : "1",
+  "PacketNum" : 1065,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.443Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5746,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5746\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"CTNLS-30DEC2025-3000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"14\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"300\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093218\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMjG4sSzzgICAgICBH39/f3/8tYBDVE5MUy0zMERFQzIwMjUtMzAwMC1DxYODgICAgICAgICAgICPgIChgICAgICAgICAgICAgICAgICAgICA"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.443Z")
+}
+
+/* 30 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191832"),
+  "Channel" : "1",
+  "PacketNum" : 1064,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.438Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5745,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5745\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-162000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16200\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093205\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMjC1sSzygICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjIwMDAtQ8WDAaKAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.438Z")
+}
+
+/* 31 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19182f"),
+  "Channel" : "1",
+  "PacketNum" : 1063,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.434Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5744,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5744\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-161000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16100\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093191\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTmxsSzxgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjEwMDAtUMWDAaGAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.434Z")
+}
+
+/* 32 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19182c"),
+  "Channel" : "1",
+  "PacketNum" : 1062,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.43Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5743,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5743\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-161000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16100\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093178\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTe4sSzwgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjEwMDAtQ8WDAaGAgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.43Z")
+}
+
+/* 33 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191829"),
+  "Channel" : "1",
+  "PacketNum" : 1061,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.425Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5740,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5740\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-159000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15900\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093141\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTSxsSztgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNTkwMDAtUMWDAZ+AgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.425Z")
+}
+
+/* 34 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191826"),
+  "Channel" : "1",
+  "PacketNum" : 1060,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.421Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5742,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5742\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-160000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16000\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093165\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTa1sSzvgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjAwMDAtUMWEkICAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.421Z")
+}
+
+/* 35 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191823"),
+  "Channel" : "1",
+  "PacketNum" : 1059,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.417Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5739,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5739\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-159000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15900\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093129\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTK5sSzsgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNTkwMDAtQ8WDAZ+AgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.417Z")
+}
+
+/* 36 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191820"),
+  "Channel" : "1",
+  "PacketNum" : 1058,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.412Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5741,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5741\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-160000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16000\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093153\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTWzsSzugICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNjAwMDAtQ8WEkICAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.413Z")
+}
+
+/* 37 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19181d"),
+  "Channel" : "1",
+  "PacketNum" : 1057,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.408Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5738,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5738\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-158000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"14\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15800\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093115\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTG1sSzrgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNTgwMDAtUMWDAZ6AgICAgICAgICAgI+AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.408Z")
+}
+
+/* 38 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19181a"),
+  "Channel" : "1",
+  "PacketNum" : 1056,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.404Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5737,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5737\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-158000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15800\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093102\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMTCysSzqgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNTgwMDAtQ8WDAZ6AgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.404Z")
+}
+
+/* 39 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191817"),
+  "Channel" : "1",
+  "PacketNum" : 1055,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.399Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5736,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5736\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-157000-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15700\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093087\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMDi3sSzpgICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNTcwMDAtUMWDAZ2AgICAgICAgICAgI2AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.399Z")
+}
+
+/* 40 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191814"),
+  "Channel" : "1",
+  "PacketNum" : 1054,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.395Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5735,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5735\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"GOLD1KG-30DEC2025-157000-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"14\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15300\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093075\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMDe1sSzogICAgICBH39/f3/8tYBHT0xEMUtHLTMwREVDMjAyNS0xNTcwMDAtQ8WDAZmAgICAgICAgICAgI+AgKGAgICAgICAgICAgICAgICAgICAgIA="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.395Z")
+}
+
+/* 41 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191811"),
+  "Channel" : "1",
+  "PacketNum" : 1053,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.39Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5734,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5734\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-180-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"18\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093063\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMDazsSzngICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xODAtUMWBkoCAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.391Z")
+}
+
+/* 42 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19180e"),
+  "Channel" : "1",
+  "PacketNum" : 1052,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.386Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5733,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5733\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-170-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"17\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093049\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMDS5sSzmgICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xNzAtUMWBkYCAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.386Z")
+}
+
+/* 43 */
+{
+  "_id" : ObjectId("69108964e6727a24cd19180b"),
+  "Channel" : "1",
+  "PacketNum" : 1051,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.382Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5731,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5731\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-150-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093012\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMDGysSzkgICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xNTAtUMWBj4CAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.382Z")
+}
+
+/* 44 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191808"),
+  "Channel" : "1",
+  "PacketNum" : 1050,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.376Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5732,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5732\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-160-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093036\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMDO2sSzlgICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xNjAtUMWBkICAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.376Z")
+}
+
+/* 45 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191805"),
+  "Channel" : "1",
+  "PacketNum" : 1049,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.372Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5730,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5730\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-140-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"14\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"14\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.093000\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkzMDCwsSzjgICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xNDAtUMWBjoCAgICAgICAgICAj4CAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.372Z")
+}
+
+/* 46 */
+{
+  "_id" : ObjectId("69108964e6727a24cd191802"),
+  "Channel" : "1",
+  "PacketNum" : 1048,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.367Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5729,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5729\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-130-PE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"13\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.092987\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkyOTi3sSzigICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xMzAtUMWBjYCAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.367Z")
+}
+
+/* 47 */
+{
+  "_id" : ObjectId("69108964e6727a24cd1917ff"),
+  "Channel" : "1",
+  "PacketNum" : 1047,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.363Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5728,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5728\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-180-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"18\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.092974\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkyOTe0sSzhgICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xODAtQ8WBkoCAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.363Z")
+}
+
+/* 48 */
+{
+  "_id" : ObjectId("69108964e6727a24cd1917fc"),
+  "Channel" : "1",
+  "PacketNum" : 1046,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.359Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5727,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5727\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-170-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"17\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.092961\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkyOTaxsSzggICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xNzAtQ8WBkYCAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.359Z")
+}
+
+/* 49 */
+{
+  "_id" : ObjectId("69108964e6727a24cd1917f9"),
+  "Channel" : "1",
+  "PacketNum" : 1045,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.354Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5726,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5726\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-150-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"12\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"15\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.092940\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkyOTSwsSzfgICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xNTAtQ8WBj4CAgICAgICAgICAjYCAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.354Z")
+}
+
+/* 50 */
+{
+  "_id" : ObjectId("69108964e6727a24cd1917f6"),
+  "Channel" : "1",
+  "PacketNum" : 1044,
+  "SendingDateTimeUtc" : ISODate("2025-11-09T12:30:28.35Z"),
+  "TemplateId" : 20,
+  "MsgType" : "X",
+  "MsgName" : "MDIncrementalRefresh",
+  "ServerId" : "1",
+  "SeqNum" : 5725,
+  "MsgText" : "{\"$id\":\"1\",\"AppID\":{\"Value\":\"1\"},\"ApplSeqNum\":{\"Value\":\"5725\"},\"MDReqID\":null,\"LastRptRequested\":null,\"IncRefMDEntries\":{\"Items\":[{\"$id\":\"2\",\"MDUpdateAction\":{\"Value\":\"0\"},\"MDSubOrderBookType\":{\"Value\":\"1\"},\"Symbol\":{\"Value\":\"RICE1MT-30DEC2025-160-CE\"},\"MDEntryDate\":null,\"MDEntryTime\":null,\"TradeCondition\":null,\"MatchType\":null,\"MDQuoteType\":null,\"RptSeq\":{\"Value\":\"14\"},\"TrdSubType\":null,\"MDStatType\":null,\"Yield\":null,\"LastParPx\":null,\"SecurityAltID\":null,\"SecurityAltIDSource\":null,\"Currency\":null,\"MDmkt\":null,\"MDEntryType\":{\"Value\":\"5\"},\"MDEntryID\":null,\"MDEntryPx\":{\"Value\":\"16\"},\"MDEntrySize\":null,\"NumberOfOrders\":null,\"MDEntryPositionNo\":null,\"MDPriceLevel\":null,\"OpenCloseIndicator\":{\"Value\":\"32\"},\"PartyIDs\":null}]},\"Name\":\"MDIncrementalRefresh\",\"TemplateId\":20,\"MsgType\":{\"Value\":\"X\"},\"SendingTime\":{\"Value\":\"GOLGOL20251109-12:30:00.092922\"}}",
+  "RawMsg" : new BinData(0, "f+CUMjAyNTExMDktMTI6MzA6MDAuMDkyOTKysSzegICAgICBH39/f3/8tYBSSUNFMU1ULTMwREVDMjAyNS0xNjAtQ8WBkICAgICAgICAgICAj4CAoYCAgICAgICAgICAgICAgICAgICAgA=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-09T12:30:28.35Z")
+}

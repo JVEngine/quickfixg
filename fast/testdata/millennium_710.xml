@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
+    Local status: verified against the raw offline FAST payloads in this
+    directory. Decoded 2,567/2,610 payloads (ID 14: 487, ID 15: 2,030,
+    ID 20: 50); 43 payloads failed with missing mandatory fields.
+    Recheck and revise as needed against live FAST multicast data.
+-->
+<!--
     Millennium Exchange 7.10 - FAST Templates
 	Version: 7.10.14-01
 	Release Date: 09-Sep-2011

@@ -1,0 +1,479 @@
+/* 1 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b091"),
+  "Channel" : "5",
+  "PacketNum" : 599,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.488Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-125000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDk0MDS2sRK8R09MRE1JTi0zMERFQzIwMjUtMTI1MDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.488Z")
+}
+
+/* 2 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b08e"),
+  "Channel" : "5",
+  "PacketNum" : 598,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.486Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-125000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDk0MDO4sRK7R09MRE1JTi0zMERFQzIwMjUtMTI1MDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.486Z")
+}
+
+/* 3 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b08b"),
+  "Channel" : "1",
+  "PacketNum" : 593,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.484Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-125000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0NDWxsRK8R09MRE1JTi0zMERFQzIwMjUtMTI1MDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.485Z")
+}
+
+/* 4 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b088"),
+  "Channel" : "5",
+  "PacketNum" : 597,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.483Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-124000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDk0MDOwsRK6R09MRE1JTi0zMERFQzIwMjUtMTI0MDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.483Z")
+}
+
+/* 5 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b085"),
+  "Channel" : "1",
+  "PacketNum" : 592,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.481Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-125000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0NDOxsRK7R09MRE1JTi0zMERFQzIwMjUtMTI1MDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.481Z")
+}
+
+/* 6 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b082"),
+  "Channel" : "5",
+  "PacketNum" : 596,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.479Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-124000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDk0MDKxsRK5R09MRE1JTi0zMERFQzIwMjUtMTI0MDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.479Z")
+}
+
+/* 7 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b07f"),
+  "Channel" : "1",
+  "PacketNum" : 591,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.478Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-124000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0NDGzsRK6R09MRE1JTi0zMERFQzIwMjUtMTI0MDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.478Z")
+}
+
+/* 8 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b07c"),
+  "Channel" : "5",
+  "PacketNum" : 595,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.476Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-123000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDk0MDC2sRK4R09MRE1JTi0zMERFQzIwMjUtMTIzMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.476Z")
+}
+
+/* 9 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b079"),
+  "Channel" : "1",
+  "PacketNum" : 590,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.475Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-124000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0Mzm2sRK5R09MRE1JTi0zMERFQzIwMjUtMTI0MDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.475Z")
+}
+
+/* 10 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b076"),
+  "Channel" : "5",
+  "PacketNum" : 594,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.473Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-123000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTm5sRK3R09MRE1JTi0zMERFQzIwMjUtMTIzMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.473Z")
+}
+
+/* 11 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b073"),
+  "Channel" : "1",
+  "PacketNum" : 589,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.471Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-123000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MziysRK4R09MRE1JTi0zMERFQzIwMjUtMTIzMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.471Z")
+}
+
+/* 12 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b070"),
+  "Channel" : "5",
+  "PacketNum" : 593,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.469Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-122000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTmxsRK2R09MRE1JTi0zMERFQzIwMjUtMTIyMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.469Z")
+}
+
+/* 13 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b06d"),
+  "Channel" : "1",
+  "PacketNum" : 588,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.467Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-123000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0Mza5sRK3R09MRE1JTi0zMERFQzIwMjUtMTIzMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.467Z")
+}
+
+/* 14 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b06a"),
+  "Channel" : "5",
+  "PacketNum" : 592,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.465Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-122000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTe4sRK1R09MRE1JTi0zMERFQzIwMjUtMTIyMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.465Z")
+}
+
+/* 15 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b067"),
+  "Channel" : "1",
+  "PacketNum" : 587,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.463Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-122000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MzWzsRK2R09MRE1JTi0zMERFQzIwMjUtMTIyMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.463Z")
+}
+
+/* 16 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b064"),
+  "Channel" : "5",
+  "PacketNum" : 591,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.461Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-121000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTa5sRK0R09MRE1JTi0zMERFQzIwMjUtMTIxMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.461Z")
+}
+
+/* 17 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b061"),
+  "Channel" : "1",
+  "PacketNum" : 586,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.459Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-122000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MzS0sRK1R09MRE1JTi0zMERFQzIwMjUtMTIyMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.459Z")
+}
+
+/* 18 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b05e"),
+  "Channel" : "5",
+  "PacketNum" : 590,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.457Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-121000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTawsRKzR09MRE1JTi0zMERFQzIwMjUtMTIxMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.457Z")
+}
+
+/* 19 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b05b"),
+  "Channel" : "1",
+  "PacketNum" : 585,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.453Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-121000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MzOzsRK0R09MRE1JTi0zMERFQzIwMjUtMTIxMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.453Z")
+}
+
+/* 20 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b058"),
+  "Channel" : "5",
+  "PacketNum" : 589,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.45Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-120000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTWxsRKyR09MRE1JTi0zMERFQzIwMjUtMTIwMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.45Z")
+}
+
+/* 21 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b055"),
+  "Channel" : "1",
+  "PacketNum" : 584,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.448Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-121000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MzG4sRKzR09MRE1JTi0zMERFQzIwMjUtMTIxMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.448Z")
+}
+
+/* 22 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b052"),
+  "Channel" : "5",
+  "PacketNum" : 588,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.441Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30NOV2025-120000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTOysRKxR09MRE1JTi0zME5PVjIwMjUtMTIwMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.441Z")
+}
+
+/* 23 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b04f"),
+  "Channel" : "1",
+  "PacketNum" : 583,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.429Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-120000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MzC1sRKyR09MRE1JTi0zMERFQzIwMjUtMTIwMDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.429Z")
+}
+
+/* 24 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b04c"),
+  "Channel" : "5",
+  "PacketNum" : 587,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.416Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-119000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTKxsRKwR09MRE1JTi0zMERFQzIwMjUtMTE5MDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.416Z")
+}
+
+/* 25 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b049"),
+  "Channel" : "1",
+  "PacketNum" : 582,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.403Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30NOV2025-120000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0Mjm3sRKxR09MRE1JTi0zME5PVjIwMjUtMTIwMDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.404Z")
+}
+
+/* 26 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b046"),
+  "Channel" : "5",
+  "PacketNum" : 586,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.391Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30NOV2025-119000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTGzsRKvR09MRE1JTi0zME5PVjIwMjUtMTE5MDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.392Z")
+}
+
+/* 27 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b043"),
+  "Channel" : "1",
+  "PacketNum" : 581,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.38Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30DEC2025-119000-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MjiwsRKwR09MRE1JTi0zMERFQzIwMjUtMTE5MDAwLVDFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.38Z")
+}
+
+/* 28 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b040"),
+  "Channel" : "5",
+  "PacketNum" : 585,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.367Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDCTNLS-30DEC2025-2900-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzOTCxsRKuQ1ROTFMtMzBERUMyMDI1LTI5MDAtUMWVgIDl"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.367Z")
+}
+
+/* 29 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b03d"),
+  "Channel" : "1",
+  "PacketNum" : 580,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.355Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDMIN-30NOV2025-119000-CE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMTE0MjaysRKvR09MRE1JTi0zME5PVjIwMjUtMTE5MDAwLUPFlYCA5Q=="),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.356Z")
+}
+
+/* 30 */
+{
+  "_id" : ObjectId("69115fbffd704872f998b03a"),
+  "Channel" : "5",
+  "PacketNum" : 584,
+  "SendingDateTimeUtc" : ISODate("2025-11-10T03:45:03.343Z"),
+  "TemplateId" : 15,
+  "MsgType" : "f",
+  "MsgName" : "SecurityStatus",
+  "ServerId" : "\u0015",
+  "SeqNum" : 0,
+  "MsgText" : "{\"$id\":\"1\",\"ApplID\":{\"Value\":\"\\u0015\"},\"ApplSeqNum\":{\"Value\":\"0\"},\"Symbol\":{\"Value\":\"e\"},\"SecurityTradingStatus\":{\"Value\":\"101\"},\"SecurityTradingEvent\":{\"Value\":\"126\"},\"MDSubBookType\":{\"Value\":\"126\"},\"Text\":null,\"HaltReason\":null,\"Name\":\"SecurityStatus\",\"TemplateId\":15,\"MsgType\":{\"Value\":\"f\"},\"SendingTime\":{\"Value\":\"GOLGOLDCTNLS-30DEC2025-2800-PE\"}}",
+  "RawMsg" : new BinData(0, "f7CPMjAyNTExMTAtMDM6NDU6MDAuMDkzODmzsRKtQ1ROTFMtMzBERUMyMDI1LTI4MDAtUMWVgIDl"),
+  "CreatedDateTimeUtc" : ISODate("2025-11-10T03:45:03.343Z")
+}
