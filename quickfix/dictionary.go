@@ -86,6 +86,46 @@ type DataDictionary struct {
 	Messages    map[string]*MessageDef
 }
 
+func withTransportDictionary(app, transport *DataDictionary) *DataDictionary {
+	combined := *app
+	combined.Fields = make(map[int]*FieldDef, len(app.Fields)+len(transport.Fields))
+	combined.byName = make(map[string]*FieldDef, len(app.Fields)+len(transport.Fields))
+	for _, d := range []*DataDictionary{transport, app} {
+		for tag, field := range d.Fields {
+			combined.Fields[tag] = field
+			combined.byName[field.Name] = field
+		}
+	}
+	combined.Header = mergeLayouts(transport.Header, app.Header)
+	combined.Trailer = mergeLayouts(transport.Trailer, app.Trailer)
+	return &combined
+}
+
+func mergeLayouts(first, second *Layout) *Layout {
+	merged := newLayout()
+	required := map[int]bool{}
+	for _, layout := range []*Layout{first, second} {
+		if layout == nil {
+			continue
+		}
+		for tag, req := range layout.Fields {
+			merged.Fields[tag] = merged.Fields[tag] || req
+		}
+		for _, tag := range layout.Required {
+			if !required[tag] {
+				merged.Required = append(merged.Required, tag)
+				required[tag] = true
+			}
+		}
+		for tag, group := range layout.Groups {
+			if _, ok := merged.Groups[tag]; !ok {
+				merged.Groups[tag] = group
+			}
+		}
+	}
+	return merged
+}
+
 // LoadDataDictionary parses a spec from r.
 func LoadDataDictionary(r io.Reader) (*DataDictionary, error) {
 	var x xmlFix

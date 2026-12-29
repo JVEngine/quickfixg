@@ -77,18 +77,19 @@ func (s *SessionSettings) Get(idx int, key string) (string, bool) {
 
 // SessionConfig is the resolved config of one session.
 type SessionConfig struct {
-	ID                SessionID
-	HeartBtInt        int
-	ResetOnLogon      bool
-	SocketAddress     string // initiator: host:port to connect
-	AcceptAddress     string // acceptor: host:port to listen
-	ReconnectInterval int
-	ConnectionType    string
-	FileStorePath     string
-	TLS               *tls.Config     // nil means plain TCP
-	Schedule          *Schedule       // nil means always active
-	Dictionary        *DataDictionary // nil disables validation
-	Validation        ValidationSettings
+	ID                  SessionID
+	HeartBtInt          int
+	ResetOnLogon        bool
+	SocketAddress       string // initiator: host:port to connect
+	AcceptAddress       string // acceptor: host:port to listen
+	ReconnectInterval   int
+	ConnectionType      string
+	FileStorePath       string
+	TLS                 *tls.Config     // nil means plain TCP
+	Schedule            *Schedule       // nil means always active
+	Dictionary          *DataDictionary // application dictionary for FIXT, sole dictionary otherwise
+	TransportDictionary *DataDictionary // FIXT session/admin dictionary
+	Validation          ValidationSettings
 }
 
 // Configs resolves all sessions.
@@ -157,20 +158,60 @@ func (c *SessionConfig) loadDictionary(g func(string) string) error {
 	if g("ValidateIncomingMessage") == "N" || g("UseDataDictionary") == "N" {
 		return nil
 	}
+	if c.ID.BeginString == "FIXT.1.1" {
+		transportName, appName := g("TransportDataDictionary"), g("AppDataDictionary")
+		if transportName == "" && appName == "" {
+			// Preserve the legacy single-dictionary setting for FIXT sessions.
+			var err error
+			c.Dictionary, err = loadDictionarySetting(g("DataDictionary"))
+			return err
+		}
+		if transportName == "" {
+			return fmt.Errorf("TransportDataDictionary required for FIXT.1.1")
+		}
+		if appName == "" {
+			appName = g("DataDictionary")
+		}
+		if appName == "" {
+			return fmt.Errorf("AppDataDictionary or DataDictionary required for FIXT.1.1")
+		}
+		var err error
+		if c.TransportDictionary, err = loadDictionarySetting(transportName); err != nil {
+			return fmt.Errorf("load TransportDataDictionary: %w", err)
+		}
+		if c.TransportDictionary.BeginString != "FIXT.1.1" {
+			return fmt.Errorf("TransportDataDictionary must be a FIXT.1.1 dictionary")
+		}
+		c.Dictionary, err = loadDictionarySetting(appName)
+		if err != nil {
+			return fmt.Errorf("load AppDataDictionary: %w", err)
+		}
+		return nil
+	}
+	if g("TransportDataDictionary") != "" || g("AppDataDictionary") != "" {
+		return fmt.Errorf("TransportDataDictionary and AppDataDictionary require BeginString=FIXT.1.1")
+	}
 	var err error
-	switch name := g("DataDictionary"); {
-	case name == "":
+	name := g("DataDictionary")
+	if name == "" {
 		b, ok := builtinByBegin[c.ID.BeginString]
 		if !ok {
-			return nil // e.g. FIXT.1.1 needs an explicit DataDictionary
+			return nil
 		}
-		c.Dictionary, err = LoadBuiltin(b)
-	case strings.HasSuffix(strings.ToLower(name), ".xml"):
-		c.Dictionary, err = LoadDataDictionaryFile(name)
-	default:
-		c.Dictionary, err = LoadBuiltin(name)
+		name = b
 	}
+	c.Dictionary, err = loadDictionarySetting(name)
 	return err
+}
+
+func loadDictionarySetting(name string) (*DataDictionary, error) {
+	if name == "" {
+		return nil, nil
+	}
+	if strings.HasSuffix(strings.ToLower(name), ".xml") {
+		return LoadDataDictionaryFile(name)
+	}
+	return LoadBuiltin(name)
 }
 
 // tlsConfig builds a TLS config from SocketUseSSL, SocketCertFile, SocketKeyFile,

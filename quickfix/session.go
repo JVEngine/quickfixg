@@ -52,6 +52,9 @@ func NewSession(cfg SessionConfig, app Application, store MessageStore) *Session
 	if store == nil {
 		store = NewMemoryStore()
 	}
+	if cfg.ID.BeginString == "FIXT.1.1" && cfg.Dictionary != nil && cfg.TransportDictionary != nil {
+		cfg.Dictionary = withTransportDictionary(cfg.Dictionary, cfg.TransportDictionary)
+	}
 	s := &Session{cfg: cfg, app: app, store: store, isInitiator: cfg.ConnectionType == "initiator",
 		now: time.Now, queue: map[int]*Message{}}
 	s.inSchedule = cfg.Schedule.IsSessionTime(time.Now())
@@ -317,10 +320,14 @@ func (s *Session) drainQueue() {
 }
 
 func (s *Session) validate(m *Message) *ValidationError {
-	if s.cfg.Dictionary == nil {
+	d := s.cfg.Dictionary
+	if s.cfg.ID.BeginString == "FIXT.1.1" && isAdmin(m.MsgType()) && s.cfg.TransportDictionary != nil {
+		d = s.cfg.TransportDictionary
+	}
+	if d == nil {
 		return nil
 	}
-	return s.cfg.Dictionary.Validate(m, s.cfg.Validation)
+	return d.Validate(m, s.cfg.Validation)
 }
 
 // sendValidationReject sends a session-level Reject (35=3) for an invalid message.
