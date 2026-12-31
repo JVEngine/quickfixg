@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `fixadapter`: FAST <-> `quickfix.Message` conversion.
+
 - `fastdump` command for decoding hex captures; runnable godoc examples.
 
 - Session resets: template `reset="yes"`, `Decoder.PeekTemplate`, `Channel.ResetOn`.
