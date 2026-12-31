@@ -80,6 +80,20 @@ copy state. Set `dec.Lenient = true` and call
 `dec.InferTemplate(samples)` to pick the template that decodes the samples
 best.
 
+## FIX adapter
+
+`fast/fixadapter` converts between FAST messages and `quickfix.Message` using
+the template field ids as FIX tags:
+
+```go
+fm, err := fixadapter.ToFIX(tpls, &msg)             // decoded FAST -> FIX
+back, err := fixadapter.FromFIX(tpls, 20, fm)       // FIX -> FAST, then enc.Encode
+```
+
+Sequences become repeating groups (count tag = the `<length>` id), groups are
+flattened, and decimals are formatted without exponent notation. Fields
+without an id are skipped. Nested sequences inside entries are not handled.
+
 ## fastdump
 
 `go run ./fast/cmd/fastdump -t templates.xml [-lenient] [file]` decodes hex
